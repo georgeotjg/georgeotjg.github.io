@@ -32,14 +32,14 @@ export const introMore =
 
 export const numbers = [
   { value: "18", label: "silent failure modes documented in superconductor transport simulation, each with a test" },
-  { value: "~56k", label: "test assertions in the open-source solver juliaTDGL" },
+  { value: "~56k", label: "test assertions in juliaTDGL release 1.2; the separate 2.0 suite reports 871" },
   { value: "0", label: "maximum difference between the Julia solver and its Octave reference (bit for bit)" },
   { value: "0.05 %", label: "deviation of the surface-nucleation ratio H_c3/H_c2 from its exact value" },
 ];
 
 export const now = [
   "Methods paper on silent failure modes in 3D two-band TDGL simulation, published as a preprint on Zenodo (October 2026), with the open-source solver juliaTDGL.",
-  "The geometric diode at MgB₂-like parameters — strong screening and separated coherence lengths — with Joule heating, interband drag and finite interband quasiparticle exchange; release 2.0 of juliaTDGL extends the solver to N bands for three-dimensional nanostructures. Two further manuscripts in preparation.",
+  "Current work on vortex-driven rectification studies how screening, sample geometry and applied field shape entry in a two-band superconducting box. Release 2.0 of juliaTDGL extends the solver to N bands for three-dimensional nanostructures.",
   "Nonlinear optics of Weyl semimetals from first principles: a validated real-time model, and a Quantum ESPRESSO → Wannier90 → Julia chain validated on GaAs, TaAs and LaAlSi.",
   "An open computational lensmeter built from a phone camera and a laptop screen: a virtual optical bench simulates the photographs and the inverse solver recovers the prescription within ±0.12 D in simulation.",
 ];
@@ -72,7 +72,7 @@ export const solver = {
   validation: [
     "Bit-for-bit agreement with the stored reference states (maximum difference 0 on 32 arrays).",
     "Lowest Landau level within 1.6 % at the production mesh; surface-nucleation ratio H_c3/H_c2 within 0.05 % of 1.6946.",
-    "About 56 000 test assertions, including a slow reference loop for the kernel, gauge invariance of the scalar-potential step and every optional term.",
+    "Release 1.2 has about 56 000 test assertions, including a slow reference loop for the kernel, gauge invariance of the scalar-potential step and every optional term. The separate release 2.0 suite reports 871 assertions.",
     "Symmetry control: a sample symmetric under the mirror along the vortex motion gives zero diode efficiency — exactly in exact arithmetic, to a few parts in 10¹¹ in practice.",
   ],
 };
@@ -267,7 +267,7 @@ export const cv = {
   ],
   education: [
     { what: "B.Sc. Physics", where: "Universidad Nacional de Colombia, Bogotá", when: "2019 – 2026", note: "Bachelor's thesis in experimental materials physics (grade 5.0/5.0). GPA 4.0/5.0." },
-    { what: "Technical degree, Administrative Assistance", where: "SENA", when: "2019", note: "" },
+    { what: "Technical degree, Administrative Assistance", where: "SENA, Casanare Regional", when: "Dec 2018", note: "" },
   ],
   skills: [
     { area: "Computation", items: "Python (NumPy, SciPy, pandas, scikit-learn, PyTorch, Matplotlib), Julia, MATLAB/Octave, SQL, TypeScript, LaTeX, Git, Linux" },
