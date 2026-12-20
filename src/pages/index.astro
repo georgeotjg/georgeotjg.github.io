@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PhysicsScenes from "../components/PhysicsScenes.astro";
-import { site, intro, introMore, numbers, now, thesis } from "../data/site";
+import { site, intro, numbers, now, thesis } from "../data/site";
 ---
 
 <Base flush>
@@ -9,18 +9,20 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
     <PhysicsScenes variant="hero" scenes={["crystal", "vortex", "weyl", "light"]} />
     <div class="wrap hero-copy">
       <div class="hero-id">
-        <img class="portrait" src={site.photo} alt={`Portrait of ${site.name}`} width="104" height="104" />
-        <p class="kicker">Physicist · Universidad Nacional de Colombia</p>
+        <img class="portrait" src={site.photo} alt={`Portrait of ${site.name}`} width="84" height="84" />
+        <div class="hero-title">
+          <h1>{site.name}</h1>
+          <p class="kicker">{site.degree}</p>
+        </div>
       </div>
-      <h1>{site.name}</h1>
       <p class="lede">{intro}</p>
-      <p class="lede lede-more">{introMore}</p>
-      <p class="meta">{site.degree}<br />{site.place}</p>
+      <p class="meta">
+        {site.place} · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
       <p class="cta-row">
-        <a class="cta primary" href="/cv">CV</a>
-        <a class="cta" href="/research">Research</a>
+        <a class="cta primary" href="/research">Research</a>
         <a class="cta" href="/software">Data &amp; Software</a>
-        <a class="cta" href={`mailto:${site.email}`}>Contact</a>
+        <a class="cta" href="/cv">CV</a>
       </p>
     </div>
   </section>
@@ -75,51 +77,51 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
         <span class="more">Details &amp; 3D bench →</span>
       </a>
       <a class="card" href="/software">
-        <p class="kicker">Applied data &amp; engineering</p>
+        <p class="kicker">Applied data &amp; software</p>
         <h3>Geospatial, diagnostics &amp; web apps</h3>
         <p>
           Deployed GPS/PostGIS field-data platform with offline queue, OCR +
-          local LLM catalog ETL at the National Astronomical Observatory, and
-          open-data weather QC, hydraulic diagnostics, and energy modeling.
+          local LLM catalog workflow at the National Astronomical Observatory,
+          weather time-series QC, hydraulic diagnostics, and energy modeling.
         </p>
-        <span class="more">Projects →</span>
+        <span class="more">Projects &amp; figures →</span>
       </a>
     </div>
 
-    <h2>What I bring</h2>
+    <h2>Core work</h2>
     <ul class="now">
-      <li><strong>Experiment and materials.</strong> Synthesis, X-ray diffraction with Rietveld/GSAS-II refinement, SEM/EDX, and UV–Vis optical spectroscopy of functional oxides, linked to first-principles electronic structure.</li>
-      <li><strong>Scientific software and verification.</strong> 3D solvers written, tested, GPU-accelerated, and published from scratch (Julia, Python, CUDA, Lean 4), with symmetry controls and bit-for-bit parity as routine.</li>
-      <li><strong>Applied data, GIS, and diagnostics.</strong> Time-series quality control, spatial SQL (PostgreSQL/PostGIS), Airflow/DuckDB workflows, data visualization and dashboards (Grafana, Matplotlib, Leaflet), and OCR + local LLM validation.</li>
-      <li><strong>Delivery across domains.</strong> Taking problems from measurement or raw records to working, verifiable outputs — from published preprints to production web applications used in the field.</li>
+      <li><strong>Materials laboratory.</strong> Combustion synthesis, XRD with Rietveld/GSAS-II refinement, SEM/EDX, and UV–Vis diffuse reflectance of spinel oxides, analyzed alongside first-principles band structures.</li>
+      <li><strong>Scientific simulation.</strong> 3D solvers written, tested, and GPU-accelerated from scratch (Julia, Python, CUDA, Lean 4), using symmetry controls and bit-for-bit reference checks.</li>
+      <li><strong>Applied data and GIS.</strong> Weather time-series QC, PostgreSQL/PostGIS spatial queries, Airflow/DuckDB pipelines, hydraulic fault analysis, and data visualization and dashboards (Grafana, Matplotlib, Leaflet).</li>
+      <li><strong>Deployed software.</strong> Paid GPS/PostGIS field web app with offline queue, OCR + local LLM document pipeline at the National Astronomical Observatory, and production web sites.</li>
     </ul>
 
-    <h2>Current work</h2>
+    <h2>Recent outputs</h2>
     <ul class="now">
       {now.map((item) => <li>{item}</li>)}
     </ul>
 
     <h2>Availability</h2>
     <p>
-      Open to research and industry roles in scientific software, applied data
-      and GIS, industrial diagnostics, and materials/metrology laboratories, as
-      well as funded graduate positions in condensed matter and optics — remote,
-      hybrid, or with relocation. Contact:
+      Open to roles in scientific software, data and GIS analytics, physical
+      diagnostics, and materials/metrology laboratories, as well as funded
+      graduate positions in condensed matter and optics — remote, hybrid, or
+      with relocation. Contact:
       <a href={`mailto:${site.email}`}>{site.email}</a>.
     </p>
 
     <div class="figs two tiles">
       <figure>
-        <a href="/figs/lab_combustion.jpg" target="_blank" rel="noopener">
+        <a href="/lab">
           <img src="/figs/lab_combustion.jpg" alt="Glycine-assisted combustion of the ferrite precursors" loading="lazy" />
         </a>
-        <figcaption>Glycine-assisted combustion of the Zn–Mg ferrite precursors in the laboratory.</figcaption>
+        <figcaption>Laboratory: glycine-assisted combustion of Zn–Mg ferrite precursors (Lab →).</figcaption>
       </figure>
       <figure>
-        <a href="/research#superconductivity">
-          <img class="contain" src="/media/tdgl_diode_hero_dark_poster.jpg" alt="3D two-band superconducting diode simulation render from juliaTDGL" loading="lazy" />
+        <a href="/software">
+          <img class="contain light-pad" src="/figs/data_rainfall_qc.png" alt="IDEAM rainfall feed alignment and coverage audit in Trinidad, Casanare" loading="lazy" />
         </a>
-        <figcaption>3D two-band geometric diode simulation from juliaTDGL (watch the full light/dark animation in Research →).</figcaption>
+        <figcaption>Applied data: IDEAM rainfall feed alignment and missing-slot audit in Casanare (Data &amp; Software →).</figcaption>
       </figure>
     </div>
   </div>

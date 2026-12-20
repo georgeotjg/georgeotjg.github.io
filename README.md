@@ -22,7 +22,7 @@ npm run build     # writes docs/
 | `src/components/ThemeVideo.astro` | theme-aware 3D simulation video showcase (light/dark) |
 | `src/styles/global.css` | styles, light and dark themes |
 | `public/` | figures, 3D renders (`media/`), photo, OG card, CV (no phone) and thesis PDFs |
-| `scripts/` | Python/Typst generators (`spinel_cell.py`, `tauc_figure.py`, `og_card.py`, `cv_public.typ`) |
+| `scripts/` | Python/Typst generators (`spinel_cell.py`, `tauc_figure.py`, `applied_figures.py`, `og_card.py`, `cv_public.typ`) |
 
 The animated backgrounds are computed in the browser from analytic models and, for the crystal,
 from measured X-ray diffraction data; they are illustrations, not output from the research codes.

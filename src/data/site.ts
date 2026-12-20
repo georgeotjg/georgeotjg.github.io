@@ -11,7 +11,7 @@ export const site = {
   short: "Jorge Robles",
   role: "Physicist — experimental materials, scientific software & applied data",
   place: "Casanare / Bogotá, Colombia · open to remote, hybrid or relocation",
-  degree: "Physicist (B.Sc. Physics), Universidad Nacional de Colombia, 2026",
+  degree: "B.Sc. Physics · Universidad Nacional de Colombia, 2026",
   email: "georgeotjg@gmail.com",
   github: "https://github.com/georgeotjg",
   linkedin: "https://www.linkedin.com/in/jorge-alfredo-robles-calderon/",
@@ -35,10 +35,7 @@ export const site = {
 };
 
 export const intro =
-  "Experimental physicist working on oxide materials, three-dimensional scientific simulation, and applied geospatial and time-series data. Author of juliaTDGL, an open-source 3D multiband superconductor solver, and two open preprints on vortex dynamics and numerical validation.";
-
-export const introMore =
-  "My work connects laboratory measurement, physics-based modeling, and reproducible software — from spinel ferrites and superconducting diodes to optical metrology, weather time-series quality control, and field GIS tools.";
+  "Experimental physicist working on oxide materials, 3D multiband superconductor simulation, computational optics, and geospatial/time-series data. Author of juliaTDGL and two open preprints.";
 
 export const numbers = [
   { value: "2", label: "open preprints on 3D multiband superconducting diodes (Zenodo & ResearchGate)" },
@@ -191,6 +188,19 @@ export const figuresOptics = [
     src: "/figs/bench_distance.gif",
     alt: "Simulated photographs of a crossed fringe pattern seen through a positive spectacle lens at varying distances",
     caption: "Virtual optical bench: simulated camera views through a +3.00 D lens as lens–screen distance increases.",
+  },
+];
+
+export const figuresData = [
+  {
+    src: "/figs/data_rainfall_qc.png",
+    alt: "IDEAM station rainfall feed comparison in Trinidad, Casanare before and after UTC alignment alongside ERA5 and nearby Yopal station",
+    caption: "IDEAM feed alignment in Trinidad, Casanare (public data): correcting the UTC offset gives an exact 241.1 mm match on 21 Aug 2026, while incomplete slots on 26 Aug and 2 Sep stay flagged instead of being zero-imputed.",
+  },
+  {
+    src: "/figs/data_hydraulic_uci.png",
+    alt: "Hydraulic test-bench fault diagnosis comparing thermal-shift generalization across intra-cycle features and validation split sensitivity on UCI 447",
+    caption: "Hydraulic diagnostics on the UCI 447 bench (2,205 cycles): intra-cycle recovery windows raise weak-leakage recall under unseen 3% cooler conditions from 9.4% to 83.8%, while contiguous time splits expose accumulator generalization limits.",
   },
 ];
 

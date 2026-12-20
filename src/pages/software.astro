@@ -1,23 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
-import { software, practices } from "../data/site";
+import { software, figuresData, practices } from "../data/site";
 ---
 
 <Base
   title="Data & Software"
-  description="Open-source scientific software in Julia/CUDA, deployed geospatial field-data platform, weather time-series QC, hydraulic diagnostics, OCR + local LLM ETL, and production web apps."
+  description="Open-source scientific software in Julia/CUDA, deployed geospatial field-data platform, weather time-series QC, hydraulic diagnostics, OCR + local LLM workflow, and production web apps."
 >
   <div class="wrap">
-    <p class="kicker">Applied data &amp; scientific software</p>
-    <h1>Software, geospatial &amp; physical diagnostics</h1>
+    <p class="kicker">Data &amp; software</p>
+    <h1>Scientific software, GIS &amp; applied data</h1>
     <p class="lede">
-      Open-source simulation software, deployed production web and GIS tools,
-      and reproducible data-quality and physical-diagnostic pipelines built on
-      public datasets. Every card separates deployed client/university work
-      from independent research and modeling.
+      Open-source simulation code, deployed web and GIS applications, and
+      open-data analyses in weather quality control, hydraulic diagnostics, and
+      energy modeling. Deployed work and independent modeling are labeled
+      separately.
     </p>
 
-    <div class="grid-2" style="margin-top:2rem">
+    <div class="figs two" style="margin-top:1.8rem">
+      {
+        figuresData.map((fig) => (
+          <figure>
+            <a href={fig.src} target="_blank" rel="noopener">
+              <img src={fig.src} alt={fig.alt} loading="lazy" />
+            </a>
+            <figcaption>{fig.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="grid-2" style="margin-top:1.8rem">
       {
         software.map((p) => (
           <article class="card">
@@ -42,7 +55,7 @@ import { software, practices } from "../data/site";
       }
     </div>
 
-    <h2>How I validate code and data</h2>
+    <h2>Verification habits</h2>
     <ul class="points">
       {practices.map((p) => <li>{p}</li>)}
     </ul>

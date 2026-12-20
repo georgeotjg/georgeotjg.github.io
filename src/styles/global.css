@@ -322,7 +322,7 @@ code {
   color: var(--hero-ink);
   background: var(--hero-bg);
   overflow: hidden;
-  min-height: min(calc(100vh - 3.4rem), 40rem);
+  min-height: min(calc(100vh - 3.4rem), 33rem);
   display: flex;
   align-items: center;
 }
@@ -416,25 +416,35 @@ code {
 .hero-id {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.6rem;
+  gap: 1.05rem;
+  margin-bottom: 0.9rem;
 }
 
-.hero h1 {
-  margin-bottom: 0.6rem;
+.hero-title {
+  min-width: 0;
+}
+
+.hero-title h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+}
+
+.hero-title .kicker {
+  margin: 0;
 }
 
 .hero .lede {
-  margin: 0.2rem 0 0.7rem;
-  max-width: 36rem;
+  margin: 0 0 0.7rem;
+  max-width: 34rem;
+}
+
+.hero .meta {
+  margin: 0;
+  max-width: 34rem;
 }
 
 .hero .cta-row {
-  margin-top: 1.1rem;
-}
-
-.hero-id .kicker {
-  margin: 0;
+  margin-top: 1.15rem;
 }
 
 .cv-head {
@@ -736,6 +746,11 @@ a.card:hover {
 .figs.tiles img.contain {
   object-fit: contain;
   background: #000;
+}
+
+.figs.tiles img.contain.light-pad {
+  background: #fff;
+  padding: 0.35rem;
 }
 
 .figs .soft {
