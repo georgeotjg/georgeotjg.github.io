@@ -19,9 +19,9 @@ const links = [
 const pageTitle = title ? `${title} — ${site.short}` : `${site.name} — Physicist`;
 const desc =
   description ??
-  "Physicist: experimental materials (spinel ferrites) and a validated 3D two-band superconductor solver. Open to scientific software, data and R&D roles.";
+  "Experimental physicist: oxide materials (spinel ferrites), open-source 3D multiband superconductor solver (juliaTDGL v2.2.0), computational optics, and applied geospatial & time-series data.";
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/figs/stg_ref_psi.png", Astro.site);
+const ogImage = new URL(site.ogImage, Astro.site);
 ---
 
 <!doctype html>
@@ -38,6 +38,8 @@ const ogImage = new URL("/figs/stg_ref_psi.png", Astro.site);
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
     <script is:inline>
@@ -97,7 +99,8 @@ const ogImage = new URL("/figs/stg_ref_psi.png", Astro.site);
           <a href={`mailto:${site.email}`}>{site.email}</a> ·
           <a href={site.github}>GitHub</a> ·
           <a href={site.linkedin}>LinkedIn</a> ·
-          <a href={site.orcid}>ORCID</a><br />
+          <a href={site.orcid}>ORCID</a> ·
+          <a href={site.researchgate}>ResearchGate</a><br />
           Updated {site.updated}
         </p>
       </div>

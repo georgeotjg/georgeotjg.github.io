@@ -1,116 +1,125 @@
-// Site copy (English, formal register). Canonical numbers come from the
-// methods paper (single author, Oct 2026): 18 failure modes (M1–M18), η from
-// −47 % (one cell of padding) to −21 % [−33, −7] (eight cells), no converged
-// value. IV, V and VII are under revision: mention them only as in preparation. The thesis
-// DFT+U calculations were run within the research group (GGA+U proposed and
-// analysed by Jorge) — never present them as his own runs; name no one.
+// Site copy (English, direct verifiable register — updated December 2026).
+// Public publications:
+//   1. Methods paper (Zenodo v1.1.0, Nov 2026, doi:10.5281/zenodo.23603709, RG 417911204)
+//   2. Vortex entry & rectification (2026, RG 419606735; Zenodo DOI field ready when confirmed)
+// Private manuscripts (#3, #4, #5) are NOT disclosed with figures or numbers here.
+// Thesis GGA+U calculations were run within the research group (proposed and analysed by Jorge).
+// No phone number in HTML or public CV PDF.
 
 export const site = {
   name: "Jorge Alfredo Robles Calderón",
   short: "Jorge Robles",
-  role: "Physicist — experimental materials, superconductivity and optics",
-  place: "Colombia · open to remote, hybrid or relocation",
+  role: "Physicist — experimental materials, scientific software & applied data",
+  place: "Casanare / Bogotá, Colombia · open to remote, hybrid or relocation",
   degree: "Physicist (B.Sc. Physics), Universidad Nacional de Colombia, 2026",
   email: "georgeotjg@gmail.com",
   github: "https://github.com/georgeotjg",
   linkedin: "https://www.linkedin.com/in/jorge-alfredo-robles-calderon/",
+  orcid: "https://orcid.org/0009-0007-0557-0263",
+  researchgate:
+    "https://www.researchgate.net/publication/419606735_Vortex_entry_and_rectification_in_a_two-band_superconducting_box_screening_geometry_and_field",
   catalogue: "https://tecnimotos-villamil.vercel.app/",
   photo: "/img/jorge.jpg",
+  ogImage: "/img/og-card.png",
   cvPdf: "/cv/Jorge_Robles_CV.pdf",
   thesisPdf: "/thesis/Robles_2026_ZnMgFe2O4_thesis.pdf",
   solverRepo: "https://github.com/georgeotjg/juliaTDGL",
-  orcid: "https://orcid.org/0009-0007-0557-0263",
-  paperDoi: "https://doi.org/10.5281/zenodo.23163207",
-  updated: "November 2026",
+  solverDocs: "https://georgeotjg.github.io/juliaTDGL/",
+  paper1Doi: "https://doi.org/10.5281/zenodo.23603709",
+  paper1Rg:
+    "https://www.researchgate.net/publication/417911204_Silent_failure_modes_in_three-dimensional_two-band_time-dependent_Ginzburg-Landau_simulations_of_geometric_superconducting_diodes",
+  paper2Rg:
+    "https://www.researchgate.net/publication/419606735_Vortex_entry_and_rectification_in_a_two-band_superconducting_box_screening_geometry_and_field",
+  paper2Doi: "",
+  updated: "December 2026",
 };
 
 export const intro =
-  "Experimental physicist working on oxide materials and on the simulation of superconductors. Author of juliaTDGL, an open-source three-dimensional multiband Ginzburg–Landau solver; currently also on first-principles nonlinear optics of Weyl semimetals.";
+  "Experimental physicist working on oxide materials, three-dimensional scientific simulation, and applied geospatial and time-series data. Author of juliaTDGL, an open-source 3D multiband superconductor solver, and two open preprints on vortex dynamics and numerical validation.";
 
 export const introMore =
-  "Interests: vortex matter and multiband superconductivity, structure–property relations in functional oxides, and light–matter response from first principles — with measurements and simulations checked against each other.";
+  "My work connects laboratory measurement, physics-based modeling, and reproducible software — from spinel ferrites and superconducting diodes to optical metrology, weather time-series quality control, and field GIS tools.";
 
 export const numbers = [
+  { value: "2", label: "open preprints on 3D multiband superconducting diodes (Zenodo & ResearchGate)" },
   { value: "18", label: "silent failure modes documented in superconductor transport simulation, each with a test" },
-  { value: "~56k", label: "test assertions in juliaTDGL release 1.2; the separate 2.0 suite reports 871" },
-  { value: "0", label: "maximum difference between the Julia solver and its Octave reference (bit for bit)" },
-  { value: "0.05 %", label: "deviation of the surface-nucleation ratio H_c3/H_c2 from its exact value" },
+  { value: "28.7×", label: "GPU step speedup on Tesla T4 in juliaTDGL v2.2.0 (insulating PCG, 216k cells)" },
+  { value: "5.0 / 5.0", label: "B.Sc. experimental thesis in Zn–Mg spinel ferrites (Universidad Nacional de Colombia)" },
 ];
 
 export const now = [
-  "Methods paper on silent failure modes in 3D two-band TDGL simulation, published as a preprint on Zenodo (October 2026), with the open-source solver juliaTDGL.",
-  "Current work on vortex-driven rectification studies how screening, sample geometry and applied field shape entry in a two-band superconducting box. Release 2.0 of juliaTDGL extends the solver to N bands for three-dimensional nanostructures.",
-  "Nonlinear optics of Weyl semimetals from first principles: a validated real-time model, and a Quantum ESPRESSO → Wannier90 → Julia chain validated on GaAs, TaAs and LaAlSi.",
-  "An open computational lensmeter built from a phone camera and a laptop screen: a virtual optical bench simulates the photographs and the inverse solver recovers the prescription within ±0.12 D in simulation.",
+  "Two open preprints on 3D two-band superconducting diodes: numerical failure modes (Zenodo v1.1.0, doi:10.5281/zenodo.23603709) and vortex-entry rectification across screening, geometry, and field (ResearchGate).",
+  "Public release v2.2.0 of juliaTDGL: rectangular Cartesian cells, open self-field boundaries, CUDA/CUFFT acceleration on GPU, and Lean 4 formalization of discrete gauge and symmetry identities.",
+  "First-principles nonlinear optics of Weyl semimetals (Quantum ESPRESSO → Wannier90 → Julia and Octopus RT-TDDFT), validated on GaAs, TaAs (up to 96³ MP), and LaAlSi (40 Weyl nodes).",
+  "Computational deflectometric lensmeter: virtual optical bench contrasted against Optiland and Prysm (median error cut from 0.103 D to 0.022 D across 57 simulated lenses); real smartphone RAW capture protocol ready.",
+  "Applied data and physical diagnostics using public datasets: weather series QC (IDEAM/ERA5/Sentinel), hydraulic multi-fault diagnostics (2,205 cycles), solar/water-pumping scenarios, and a deployed GPS/PostGIS field platform.",
 ];
 
 export const thesis = {
-  title: "Combustion synthesis and structural and optical characterization of Zn₁₋ₓMgₓFe₂O₄ (x = 0, 0.5, 1.0), correlated with DFT calculations",
+  title:
+    "Combustion synthesis and structural and optical characterization of Zn₁₋ₓMgₓFe₂O₄ (x = 0, 0.5, 1.0), correlated with DFT calculations",
   short: "Zn₁₋ₓMgₓFe₂O₄ spinel ferrites",
-  meta: "Bachelor's thesis (trabajo de grado) · Universidad Nacional de Colombia · 2026 · 152 pp · advisor D. A. Landínez Téllez",
-  note: "Laboratory work: synthesis of the series by glycine-assisted combustion, and characterization by X-ray diffraction with Rietveld refinement, SEM/EDX and UV-Vis diffuse reflectance. Electronic structure: GGA+U band structures, with the treatment proposed and analysed in the thesis and the calculations run within the research group.",
+  meta: "Bachelor's thesis (trabajo de grado) · Universidad Nacional de Colombia · 2026 · 152 pp · advisor D. A. Landínez Téllez · grade 5.0/5.0",
+  note: "Laboratory work: synthesis of the series by glycine-assisted combustion, and characterization by X-ray diffraction with Rietveld refinement, SEM/EDX, and UV–Vis diffuse reflectance. Electronic structure: GGA+U band structures, with the treatment proposed and analysed in the thesis and the calculations run within the research group.",
   findings: [
     "Single-phase Fd3̄m solid solution across the series; Rietveld refinement tracks the lattice parameter with composition.",
-    "Coherent domains of 20–26 nm (Scherrer; Williamson–Hall used only as a diagnostic). SEM grain size ~65 → ~81 nm.",
-    "Direct optical gap of 1.88–1.91 eV, nearly independent of composition.",
-    "GGA+U band structures place the gap in the Fe–O subsystem, which explains why replacing Zn with Mg barely moves it.",
+    "Coherent domains of 20–26 nm (Scherrer; Williamson–Hall used as a diagnostic) and SEM grain size ~65 → ~81 nm.",
+    "Direct optical gap of 1.88–1.91 eV, nearly independent of composition; revisiting a weak diffraction peak confirmed it was present in the undoped reference and corrected its interpretation.",
+    "GGA+U band structures place the gap edge in the Fe–O subsystem, explaining why replacing Zn with Mg barely moves it.",
   ],
-  followUp: "Analysis of the diffraction data continues with whole-pattern simulation (GSAS-II).",
+  followUp: "Diffraction analysis continues with whole-pattern simulation in GSAS-II.",
 };
 
 export const solver = {
   summary:
-    "A three-dimensional, two-band time-dependent Ginzburg–Landau solver for mesoscopic superconductors under applied field and transport current, designed, written and validated independently. Two order parameters coupled by a Josephson term and a self-consistent vector potential on a staggered mesh with gauge-invariant link variables; the current is injected through its own Ampère field, and the voltage is read from the Josephson relation on the gauge-invariant phase. Released as open source, in a two-band release (1.2) and an N-band one (2.0); a GPU port reproduces the CPU path to rounding and runs a full time step 4–8 times faster than a laptop core on large meshes.",
+    "An open-source (MIT) three-dimensional multiband time-dependent Ginzburg–Landau and Maxwell solver written in Julia. Built from scratch with gauge-invariant link variables, open self-field magnetic boundaries, anisotropic bands, Kramer–Watts–Tobin relaxation, quasiparticle exchange, an interactive terminal launcher, and a browser 3D geometry editor.",
+  highlights: [
+    "Bit-for-bit parity against its Octave reference under matched library calls (max difference 0 across 32 arrays) and H_c3/H_c2 within 0.05% of 1.6946.",
+    "Discrete gauge identities, algebraic consequences of mirror–conjugation symmetry, and parameterization consistency formalized in Lean 4.",
+    "CUDA / KernelAbstractions GPU backend benchmarked on Tesla T4 (216,000 cells): 11.9× step speedup in the separable solver and 28.7× in insulating PCG; VRAM CUFFT reduces open-boundary refresh time from 40.97 s to 1.96 s across a full 6-rung current ladder.",
+    "Automated CI via GitHub Actions; versioned historical suites (1.2: ~56,000 assertions; 2.0: 871; v2.2.0: dedicated CPU, GPU, TUI, and postprocessing suites).",
+  ],
+  benchmarks: [
+    { solver: "Separable (SepSolver, 120×60×30)", cpu: "79.83 ms", gpu: "6.71 ms", speedup: "11.90×", diff: "8.88 × 10⁻¹⁶" },
+    { solver: "Insulating PCG (GPCG, 9 iters)", cpu: "439.95 ms", gpu: "15.35 ms", speedup: "28.67×", diff: "1.03 × 10⁻⁹" },
+    { solver: "Open-boundary refresh (6-rung ladder)", cpu: "40.97 s (FFTW)", gpu: "1.96 s (CUFFT)", speedup: "20.9×", diff: "5.05 × 10⁻¹³" },
+  ],
   versions: [
-    { tag: "v13.3", what: "Octave reference implementation (hash df37e31c), the origin of the stored reference states." },
-    { tag: "v14.1", what: "Julia port, bit for bit against v13.3, with an optional scalar potential by Coulomb projection." },
-    { tag: "1.0", what: "juliaTDGL, public release (MIT, October 2026): optional terms for interband drag, heating, Joule dissipation and bath temperature, all off by default; a Strict mode that reproduces the reference bit for bit and a Fast mode; a terminal menu for runs and a browser editor for 3D sample shapes." },
-    { tag: "1.1", what: "An implicit treatment of the curl-curl term, which removes the Maxwell limit on the time step of strongly screened samples, and sub-stepping of the stiff band; validated against the explicit scheme (onset brackets identical, flowing voltages within 0.2 %), about 3 times faster per unit time at κ = 2 and about 100 times at κ = 25. The explicit scheme remains available, so published numbers reproduce." },
-    { tag: "1.2", what: "Same results as 1.1. The production scheme (implicit field, explicit bands with sub-steps) is the default, checkpoints are compressed and exact, and the terminal menu and the shape-editor server are written in Julia; a legacy configuration reproduces 1.0.0 to the digit." },
-    { tag: "2.0", what: "N-band release: a Josephson matrix, Kramer–Watts-Tobin relaxation per band, optional finite interband exchange of quasiparticles, anisotropic bands, thermal noise, an open self-field boundary, an insulating buffer, sculpted samples and the onset by the delay of the first phase slip; runs from parameter files, stopped and resumed to the bit. With its new terms off it reproduces 1.2." },
-  ],
-  validation: [
-    "Bit-for-bit agreement with the stored reference states (maximum difference 0 on 32 arrays).",
-    "Lowest Landau level within 1.6 % at the production mesh; surface-nucleation ratio H_c3/H_c2 within 0.05 % of 1.6946.",
-    "Release 1.2 has about 56 000 test assertions, including a slow reference loop for the kernel, gauge invariance of the scalar-potential step and every optional term. The separate release 2.0 suite reports 871 assertions.",
-    "Symmetry control: a sample symmetric under the mirror along the vortex motion gives zero diode efficiency — exactly in exact arithmetic, to a few parts in 10¹¹ in practice.",
+    { tag: "v13.3", what: "Octave reference implementation (hash df37e31c), origin of the stored reference states." },
+    { tag: "1.0–1.2", what: "Two-band public Julia releases (MIT): bit-for-bit Strict mode, implicit curl–curl production scheme (~3× faster at κ = 2, ~100× at κ = 25), ~56,000 test assertions, compressed checkpoints, TUI, and 3D shape editor." },
+    { tag: "2.0", what: "Generalized N-band release: Josephson coupling matrix, per-band KWT relaxation, finite interband quasiparticle exchange, anisotropic bands, thermal noise, and sculpted vacuum samples (871-assertion suite)." },
+    { tag: "2.2.0", what: "Current public release: rectangular Cartesian cells (independent dx, dy, dz), free-space open self-field boundaries (openbc.jl), CUDA/CUFFT acceleration in VRAM, updated TUI/editor, and physics/operations guides." },
   ],
 };
 
-export const paper = {
-  title: "Silent failure modes in three-dimensional two-band time-dependent Ginzburg–Landau simulations of geometric superconducting diodes",
-  meta: "J. A. Robles Calderón · Preprint, Zenodo, 2026 · 19 pp · doi:10.5281/zenodo.23163207",
+export const paper1 = {
+  kicker: "Preprint #1 · Methods & Validation",
+  title:
+    "Silent failure modes in three-dimensional two-band time-dependent Ginzburg–Landau simulations of geometric superconducting diodes",
+  meta: "J. A. Robles-Calderón · Zenodo v1.1.0 (Nov 2026) · 19 pp · doi:10.5281/zenodo.23603709",
+  summary:
+    "Catalogues eighteen numerical and protocol traps where a 3D TDGL simulation converges to a plausible number that does not measure the physical quantity reported — and pairs every failure mode with a diagnostic test.",
+  points: [
+    "Core defect (M1): imposing a uniform phase on contact links cancels in the discrete curl, integrating the zero-current problem. Self-field (Ampère) injection and a line-unwrapped Josephson voltmeter replace it.",
+    "Symmetry-exact diode control: mirror reflection composed with complex conjugation forces zero diode efficiency on symmetric samples (exact analytically; ~10⁻¹¹ in floating point).",
+    "Honest bracketing: a notched box rectifies robustly in sign, while efficiency shifts from −47% (1 padding cell) to −21% [−33, −7] (8 cells) — reported as brackets rather than an unverified single value.",
+  ],
 };
 
-export const findings = [
-  {
-    kicker: "Protocol",
-    title: "Eighteen ways a converged simulation can report the wrong quantity",
-    points: [
-      "Each failure mode produces a converged, plausible number that does not measure what it is reported as, and each has a test.",
-      "The central one (M1): a phase imposed uniformly on the contact links cancels in the discrete curl, so the solver integrates the zero-current problem. Self-field injection, odd in the current, and a Josephson voltmeter replace it.",
-      "Others concern averaging windows that set a threshold, the memory of a current ladder, convergence floors counted in iterations, coefficients whose names mislead (M16, M17), and heat generated where injected normal current converts into supercurrent (M18).",
-    ],
-  },
-  {
-    kicker: "Two-band condensate",
-    title: "What the functional allows in equilibrium",
-    points: [
-      "Screening measures the total stiffness of the two condensates.",
-      "The functional caps the π-band upper critical field by the stiffness partition (H_c2^π/H_c2^σ ≤ ρ_σ/ρ_π), so separated coherence lengths and a bulk π band that survives vortex entry exclude each other in these samples.",
-    ],
-  },
-  {
-    kicker: "Superconducting diode",
-    title: "A notched box rectifies; the sign is robust, the magnitude is bracketed",
-    points: [
-      "The sign survives changes of mesh, thickness and padding, and is fixed by symmetry: complex conjugation composed with the mirror maps +J onto −J.",
-      "The efficiency falls from −47 % with one cell of padding (a normal metal in this formulation) to −21 % [−33, −7] with eight cells; no converged value is quoted.",
-    ],
-  },
-];
+export const paper2 = {
+  kicker: "Preprint #2 · Vortex Entry, Geometry & Field",
+  title: "Vortex entry and rectification in a two-band superconducting box: screening, geometry and field",
+  meta: "J. A. Robles-Calderón · Preprint (2026) · 16 pp · ResearchGate",
+  summary:
+    "Resolves what carries dissipation in a notched two-band box across screening regimes (κ = 2 and 25), eight sample shapes, heating controls, and magnetic-field sweeps — separating onset asymmetry from voltage non-reciprocity.",
+  points: [
+    "Two distinct observables: onset efficiency (η) and settled-flow voltage non-reciprocity (σ_V) answer different physical questions and need not track each other.",
+    "Microscopic mechanism at low field: single σ-band vortices nucleate at the notch tip (+J) and antivortices for −J while π carries supercurrent without slipping; the voltage asymmetry sits in the deterministic waiting time at the tip, not the transit.",
+    "Geometry and field regimes (κ = 25): none of eight tested shapes outperforms the single reference notch at H = 0.030 H_c2, while raising the field shifts reverse entry to the flat face and opens a window reaching |η| = 59% [50, 68] at 0.090 H_c2 (distinct from σ_V ≈ 60% in flow at 0.030 H_c2; both model- and boundary-specific).",
+  ],
+};
 
-export const figuresPaper = [
+export const figuresPaper1 = [
   {
     src: "/figs/paperI_diode_maps.png",
     alt: "Order-parameter maps of a notched sample at plus and minus current: dissipating and silent",
@@ -119,164 +128,219 @@ export const figuresPaper = [
   {
     src: "/figs/paperI_eta.png",
     alt: "Voltage versus current with both onsets bracketed, and diode efficiency brackets across systematics",
-    caption: "Both onsets bracketed by measurement (left), and the efficiency under one verdict rule across mesh, thickness and padding (right): brackets, not a single value.",
+    caption: "Bracketed onsets (left) and efficiency under one verdict rule across mesh, thickness, and padding (right).",
   },
   {
     src: "/figs/paperI_mh_compare.png",
     alt: "Magnetization and vortex number versus field for two coherence-length ratios",
-    caption: "Magnetization and vortex count against field for two coherence-length ratios; at R = 4 nineteen vortices enter in one field step.",
+    caption: "Magnetization and vortex count versus field for two coherence-length ratios; at R = 4 nineteen vortices enter in one step.",
   },
   {
     src: "/figs/paperI_sym_ab.png",
     alt: "Asymmetry between plus and minus current in a symmetric sample, before and after a fix, down to machine precision",
-    caption: "Symmetry test on a mirror-symmetric sample: an index-range defect made |V⁺| − |V⁻| grow with J; after the fix it sits at the machine floor.",
+    caption: "Mirror-symmetry control: fixing an index-range defect brings |V⁺| − |V⁻| down to the floating-point floor.",
+  },
+];
+
+export const figuresPaper2 = [
+  {
+    src: "/figs/paperII_shapes.png",
+    alt: "Eight superconducting sample shapes and their measured forward and reverse onset current brackets at H = 0.030 Hc2",
+    caption: "Eight tested geometries at κ = 25, H = 0.030 H_c2: one entry point on one face suffices to reach the reference onset asymmetry; multiple teeth share load and lower efficiency.",
+  },
+  {
+    src: "/figs/paperII_field.png",
+    alt: "Onset efficiency magnitude and forward/reverse onset currents versus applied magnetic field up to 0.12 Hc2",
+    caption: "Field sweep of the reference notch: reverse entry switches to the flat face and peaks at |η| = 59% [50, 68] at 0.090 H_c2 between the zero-current π and σ vortex entries.",
   },
 ];
 
 export const figuresSolver = [
   {
     src: "/figs/solver_vortex.gif",
-    alt: "Animation of the order-parameter density of a notched two-band box at plus and minus current: vortices enter at the tip of the notch for one sign and almost none for the other",
-    caption: "Two-band notched box, |Ψσ|² on the mid-plane at H = 0.03 H_c2 and |J| = 0.44: for +J (top) vortices enter at the tip of the notch and cross; for −J (bottom), at the same current, almost none do.",
+    alt: "Animation of the order-parameter density of a notched two-band box at plus and minus current",
+    caption: "Mid-plane |Ψσ|² at H = 0.03 H_c2 and |J| = 0.44: +J drives repeated crossings while −J remains nearly silent.",
   },
   {
     src: "/figs/solver_editor_cable.png",
-    alt: "Screenshot of the three-dimensional shape editor showing a cable-like sample with a groove along its length, the applied field and the current",
-    caption: "The shape editor of release 2.0: a cable-like sample with a groove, with the transport current J, the field H and the faces where vortices enter.",
+    alt: "Screenshot of the three-dimensional shape editor showing a grooved cable-like sample",
+    caption: "Browser 3D geometry editor: grooved cable-like sample with transport current J, field H, and vortex-entry faces.",
   },
   {
     src: "/figs/solver_editor_slabs.png",
-    alt: "Screenshot of the shape editor showing three stacked slabs separated by vacuum, with the current along the slabs and the field across them",
-    caption: "Three stacked slabs with vacuum between them, drawn in the same editor: the sample is a shape in three dimensions, not a strip.",
+    alt: "Screenshot of the three-dimensional shape editor showing three stacked slabs separated by vacuum",
+    caption: "Three stacked slabs separated by vacuum drawn in the same editor (supports independent dx, dy, dz in v2.2.0).",
   },
 ];
 
 export const figuresWeyl = [
   {
     src: "/figs/taas_nodes.gif",
-    alt: "Rotating view of the Brillouin zone of TaAs with its 24 Weyl nodes coloured by node family and chirality",
-    caption: "TaAs as a computational test bed: the 24 Weyl nodes of the Wannier model (PBE+SOC), coloured by family and chirality; positions agree with Weng et al. (2015) to about 1 %.",
+    alt: "Rotating view of the Brillouin zone of TaAs with its 24 Weyl nodes coloured by family and chirality",
+    caption: "TaAs benchmark: 24 Weyl nodes of the Wannier model (PBE+SOC) by family and chirality; positions match Weng et al. (2015) within ~1%.",
   },
   {
     src: "/figs/taas_gap.gif",
-    alt: "Map of the band gap between the two bands that cross at the Weyl nodes of TaAs, on a logarithmic scale, as the plane in k-space is moved along kz",
-    caption: "Gap between the two crossing bands on planes of constant k_z (logarithmic scale, 1–2000 meV): the dark spots are where the plane passes near a node.",
+    alt: "Log-scale band gap between the two crossing bands of TaAs across planes of constant kz",
+    caption: "Crossing-band gap on constant-k_z planes (log scale, 1–2000 meV): dark spots mark proximity to Weyl nodes.",
   },
 ];
 
 export const figuresOptics = [
   {
     src: "/figs/bench_distance.gif",
-    alt: "Simulated photographs of a crossed fringe pattern seen through a positive spectacle lens as the lens is moved away from the screen",
-    caption: "Virtual optical bench: simulated photographs of the screen pattern through a +3.00 D spectacle lens as the lens–screen distance grows.",
+    alt: "Simulated photographs of a crossed fringe pattern seen through a positive spectacle lens at varying distances",
+    caption: "Virtual optical bench: simulated camera views through a +3.00 D lens as lens–screen distance increases.",
   },
 ];
 
 export const weyl = {
-  status: "2026",
+  status: "Ongoing research · 2026",
   summary:
-    "Shift and injection photocurrents and second-harmonic generation in Weyl semimetals, computed from first principles with a stack of my own: Quantum ESPRESSO and Wannier90 for the band structure, Julia for the dense-k response and for real-time propagation in a Wannier basis, and Octopus real-time TDDFT as the self-consistent reference. The tools are validated on a lattice model, GaAs, TaAs and LaAlSi.",
-  stack: "Quantum ESPRESSO + Wannier90 + Julia; Octopus real-time TDDFT; Python for analysis.",
-  done: [
-    "Analytic Weyl lattice model in real time (Julia): reproduces the quantized circular photogalvanic response of de Juan et al. (2017) without perturbative formulas (Tr β/β₀ = 1.014 on a 96³ grid), and shows the breakdown and Rabi-like rebound of quantization at strong fields.",
-    "Interactions in the model: a local mean field barely changes the quantized response, while a non-local exchange term breaks it already at first order.",
-    "Octopus real-time TDDFT validated on silicon, including a symmetry null test: a zero-area pulse leaves no DC current, as inversion requires.",
-    "Shift current of GaAs against the literature (plateau 14–16 and peak 37 µA/V², reference about 16 and 42), with the overall sign fixed independently by a real-time Wannier propagator that agrees within 1–2 %.",
-    "TaAs: the 24 Weyl nodes with positions matching Weng et al. (2015) to about 1 %; Wannier bands within 0.4 meV of the DFT bands near the Fermi level; the break in the slope of the linear optical conductivity near 28 meV as in Xu et al. (2016); and a shift current of about 180 µA/V² at 117 meV against 154 ± 17 µA/V² measured by Osterhoudt et al. (2019).",
-    "LaAlSi: an 80-spinor Wannier model (error 2 × 10⁻⁶ eV) whose optical conductivity peaks at 0.39 eV with a second structure at 0.57 eV, against about 0.4 and 0.65 eV measured by Kimura et al. (2026), and 27 Weyl nodes in three groups as in Su et al. (2021).",
-    "Own tools, each checked against an independent calculation: shift current by exact sum over states, real-time propagation in a Wannier basis, and Weyl-node finding with chirality on adaptive k-meshes.",
+    "First-principles shift and injection photocurrents in semiconductors and Weyl semimetals using a self-built Quantum ESPRESSO → Wannier90 → Julia pipeline alongside Octopus real-time TDDFT. Validated on a real-time lattice model, silicon, GaAs, TaAs (up to 96³ MP), and LaAlSi (40 Weyl nodes); extension to magnetic Weyl systems is in progress.",
+  stack: "Quantum ESPRESSO · Wannier90 · Julia · Octopus RT-TDDFT · Python",
+  highlights: [
+    "Real-time Weyl lattice model reproduces quantized circular photogalvanic response (Tr β/β₀ = 1.014 on 96³) and isolates how non-local exchange breaks quantization at first order.",
+    "GaAs shift current verified against literature and independently sign-checked with a real-time Wannier propagator (1–2% parity) plus an Octopus symmetry-null check on silicon.",
+    "TaAs consolidated up to 96³ MP (24 Weyl nodes, linear conductivity kink near 28 meV, shift current benchmark against Osterhoudt et al.) and LaAlSi (80-spinor Wannier model, 40 Weyl nodes, conductivity peaks vs Kimura et al. 2026).",
+  ],
+  details: [
+    "Own Julia tooling cross-checked across independent methods: exact sum-over-states shift current, real-time Wannier propagation with k-block checkpointing, and adaptive k-mesh Weyl-node finding with chirality.",
+    "Octopus 16.4 tests on GaAs comparing frozen vs self-consistent HXC potential during time evolution, and time-resolution sensitivity checks on TaAs.",
+    "All heavy ab initio workflows include deterministic batch checkpoint/restart and symmetry-null controls before interpreting nonlinear signals.",
   ],
 };
 
 export const optics = {
-  status: "Simulation",
-  title: "An open computational lensmeter",
+  status: "Computational validation · 2026",
+  title: "Computational deflectometric lensmeter",
   summary:
-    "A phone camera's RAW sensor and a laptop screen measure spectacle lenses by transmission deflectometry: the camera looks at a pattern on the screen through the lens, and the pattern's distortion gives the lens prescription — sphere, cylinder and axis — with an uncertainty, together with the full power map. The mathematics sits in two pieces: an elliptic inverse problem on a masked domain, solved by conjugate gradients preconditioned with a fast cosine transform, and a thick-lens model fitted at several lens–screen distances.",
-  done: [
-    "A virtual optical bench simulates the photographs end to end — screen, two-surface lens, a phone camera with sensor noise, quantization and rolling shutter — and passes them to the inverse solver.",
-    "A thin-lens estimate at 5 cm is biased by 0.13–0.34 D on real spectacle lenses; a two-surface model fitted at three distances recovers sphere, cylinder and axis within the ISO tolerance of ±0.12 D in every simulated case, with the phone at any angle and without a tripod (self-referencing by homography).",
-    "Robustness studied in simulation: hand tremor, ambient light, dispersion, stacked lenses, tinted, prismatic and polarized lenses, with alarms for the cases the method cannot handle.",
-    "Core inverse solver checked numerically on a curved domain (error 4 × 10⁻¹¹ in 24 preconditioned iterations); twenty unit tests for the pieces.",
+    "A smartphone RAW camera and laptop screen measure spectacle lenses (sphere, cylinder, axis, and full power map) via transmission deflectometry. Because physical capture with real lenses is still pending, an end-to-end virtual optical bench simulates photographs and passes them through the exact same inverse solver.",
+  highlights: [
+    "Across 57 simulated single-vision lenses, a two-surface thick-lens fit at three lens–screen distances reduced median power-vector error from 0.103 D to 0.022 D compared with a thin-lens model (within ±0.12 D ISO tolerance across baseline cases).",
+    "Handheld operation without a tripod: self-referencing by homography recovers pose and distance; validated against Optiland and Prysm optical libraries (32 automated pytest checks).",
+    "Stress-tested in simulation against hand tremor, ambient light, dispersion, stacked/prismatic/polarized lenses, and tilt identifiability, with explicit quality alarms; real smartphone RAW protocol ready for physical testing.",
   ],
 };
 
 export const software = [
   {
-    kicker: "Open source · Julia",
-    title: "juliaTDGL — 3D multiband TDGL solvers",
-    body:
-      "Two releases under MIT. Release 1.2 is the two-band solver of the methods paper, with about 56 000 test assertions including bit-for-bit acceptance against reference states; release 2.0 generalises it to N bands, with its own test suite. Both have optional physics behind switches, checkpoint and restart, VTK export for ParaView, a terminal menu, a browser editor for sample shapes and a guide to the physics and the numerics.",
-    tags: ["Julia", "Octave/MATLAB", "Python", "ParaView", "Lean 4"],
+    kicker: "Open source · Julia / CUDA / Lean 4",
+    title: "juliaTDGL v2.2.0 — 3D multiband TDGL solver",
+    body: "Three-dimensional multiband superconductor + Maxwell solver under MIT license: gauge-invariant links, open self-field boundaries, rectangular cells, CUDA/CUFFT GPU backend (up to 28.7× step speedup on Tesla T4), Lean 4 discrete identities, interactive TUI, browser 3D shape editor, and GitHub Actions CI.",
+    tags: ["Julia", "CUDA/CUFFT", "Lean 4", "Python", "ParaView", "GitHub Actions"],
     link: "https://github.com/georgeotjg/juliaTDGL",
     docs: "https://georgeotjg.github.io/juliaTDGL/",
   },
   {
-    kicker: "Tools · JavaScript, Python",
-    title: "Shape editor and run manager",
-    body:
-      "A browser editor for three-dimensional sample shapes that checks, while drawing, whether a shape can rectify at all, and a terminal menu that launches, follows, stops and resumes long runs and reports each critical current as a bracket.",
-    tags: ["JavaScript", "HTML/CSS", "Python", "TOML"],
+    kicker: "Paid · Deployed in production",
+    title: "Geospatial field-data platform",
+    body: "Mobile-friendly web application used in the field for surveys and territorial records: GPS-tagged forms with capture-time validation, local offline retry queue when connectivity drops, interactive Leaflet maps, and PostgreSQL/PostGIS spatial queries — configurable for new questionnaires without rewrites.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL/PostGIS", "Supabase", "Leaflet", "PWA"],
   },
   {
-    kicker: "First principles · in progress",
-    title: "Real-time Weyl model and ab initio tooling",
-    body:
-      "A dependency-free Julia package that propagates a Weyl lattice model in real time with checkpointing by blocks of k-points, a photocurrent extractor tested on Octopus output, and a batch runner that stops and resumes real-time TDDFT runs identically.",
-    tags: ["Julia", "Octopus", "Quantum ESPRESSO", "Python"],
+    kicker: "Applied data · Public datasets",
+    title: "Weather time-series QC & geospatial pipelines",
+    body: "Compared two IDEAM publications for the same weather station in Trinidad, Casanare, aligning 10-minute intervals and auditing coverage: all 375 complete comparable hours matched at reported precision (241.1 mm on 21 Aug 2026), while incomplete hours were flagged rather than treated as zero rainfall. Built reproducible Python/Airflow workflows with ERA5, Sentinel, PostGIS, DuckDB, and Grafana queries.",
+    tags: ["Python", "SQL", "PostGIS", "Airflow", "DuckDB", "Grafana", "QGIS/GDAL"],
   },
   {
-    kicker: "Full-stack web · field data",
-    title: "Field data capture platform",
-    body:
-      "Geospatial web application: GPS-tagged forms, team authentication, an interactive map with spatial queries and a dashboard, plus an offline queue on the phone for areas without signal. Deployed and used in the field for interviews, surveys and territorial records; new questionnaires or regions are configuration, not a rewrite.",
-    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL/PostGIS", "Leaflet", "PWA"],
+    kicker: "Applied physics · Open datasets",
+    title: "Hydraulic diagnostics, energy & subsurface modeling",
+    body: "Analyzed 2,205 cycles from a published experimental hydraulic test bench (UCI) for multi-fault diagnosis and dynamic pressure modeling (0.51–0.81 bar RMSE on out-of-calibration pressures). Evaluated 14 hypothetical solar-generation, water-pumping, and storage scenarios with explicit assumption separation, plus SEG-Y/SPS seismic QC and synthetic 2.5D resistivity inversion.",
+    tags: ["Python", "SciPy", "scikit-learn", "Signal Analysis", "Energy Modeling", "SEG-Y"],
   },
   {
-    kicker: "Data · OCR + local language model",
-    title: "Metadata extraction at the National Astronomical Observatory",
-    body:
-      "OCR combined with a locally hosted language model to extract metadata from scanned documents, with validation that rejects malformed extractions instead of passing them on.",
-    tags: ["Python", "OCR", "Ollama"],
+    kicker: "University · OAN (UNAL)",
+    title: "Document ETL with OCR & local LLM validation",
+    body: "Built a digitization and metadata-extraction workflow for historical and technical records at the National Astronomical Observatory: OCR combined with a locally hosted language model and schema rules that isolate ambiguous dates or authors for manual review before catalog loading.",
+    tags: ["Python", "OCR", "Local LLM", "Data Quality", "ETL"],
   },
   {
-    kicker: "Web · small business",
-    title: "Catalogue site for a motorcycle workshop",
-    body: "Responsive catalogue with quotations over WhatsApp, deployed and in use.",
+    kicker: "Paid · Deployed web",
+    title: "Commercial catalogue site (Tecnimotos)",
+    body: "Responsive catalogue web application with direct WhatsApp quotation workflow, deployed and used by a local workshop.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
     link: "https://tecnimotos-villamil.vercel.app/",
   },
 ];
 
 export const practices = [
-  "New versions are checked against the previous reference before they are used.",
-  "Each reported effect has a control run in which it should vanish.",
-  "Long simulations are checkpointed, resumable and reproducible from their recorded settings.",
+  "Every numerical upgrade is benchmarked against a locked reference state before adoption.",
+  "Every reported physical or data effect includes a null or symmetry control where the signal must vanish.",
+  "Missing data is flagged explicitly — never silently imputed as zero — and model assumptions are documented separately from inputs.",
+  "Long simulations and pipelines are checkpointed, resumable, and reproducible from versioned configuration files.",
 ];
 
 export const cv = {
   summary:
-    "Experimental physicist with independent experience in scientific software. Synthesis and characterization of spinel ferrites; an open-source three-dimensional two-band superconductor solver and a methods paper on its validation; first-principles nonlinear optics in progress; web and data applications deployed and in use.",
+    "Experimental physicist (Universidad Nacional de Colombia, 2026) combining oxide synthesis and characterization, three-dimensional scientific simulation, and applied geospatial and time-series data workflows. Author of juliaTDGL (v2.2.0) and two open preprints on superconducting diodes.",
   seeking:
-    "Areas: condensed matter physics — superconductivity, functional materials, optics. Open to funded master's or PhD positions, and to research or industry roles in scientific software, data and materials R&D.",
+    "Open to R&D, scientific software, data/GIS analytics, materials/metrology laboratory roles, and funded graduate positions — remote, hybrid, or with relocation.",
   experience: [
-    { role: "Administrative and Technical Assistant", org: "National Astronomical Observatory, Universidad Nacional de Colombia", when: "2023–2026" },
-    { role: "Extension and Technology-Transfer Assistant", org: "Department of Physics, Universidad Nacional de Colombia", when: "2024–2025" },
-    { role: "Academic and Scientific Support", org: "Universidad Nacional de Colombia", when: "2022–2025" },
-    { role: "Customer Operations", org: "Iké Asistencia", when: "2023" },
+    {
+      role: "Administrative and Technical Assistant",
+      org: "National Astronomical Observatory, Universidad Nacional de Colombia",
+      when: "2023–2026",
+      note: "Catalog digitization and OCR + local LLM metadata workflow with schema validation and ambiguity flagging.",
+    },
+    {
+      role: "Extension and Technology-Transfer Assistant",
+      org: "Department of Physics, Universidad Nacional de Colombia",
+      when: "2024–2025",
+      note: "Industry outreach, contact tracking, and technical service follow-up for physics laboratories.",
+    },
+    {
+      role: "Academic and Scientific Support",
+      org: "Universidad Nacional de Colombia",
+      when: "2022–2025",
+      note: "Paid student-assistant appointments (including Department of Statistics) and math/physics tutoring.",
+    },
+    {
+      role: "Operations Coordinator (FDS/CDS)",
+      org: "Iké Asistencia",
+      when: "2023",
+      note: "Roadside assistance dispatch, case verification, and service tracking.",
+    },
   ],
   education: [
-    { what: "B.Sc. Physics", where: "Universidad Nacional de Colombia, Bogotá", when: "2019 – 2026", note: "Bachelor's thesis in experimental materials physics (grade 5.0/5.0). GPA 4.0/5.0." },
-    { what: "Technical degree, Administrative Assistance", where: "SENA, Casanare Regional", when: "Dec 2018", note: "" },
+    {
+      what: "B.Sc. in Physics",
+      where: "Universidad Nacional de Colombia, Bogotá",
+      when: "2019–2026",
+      note: "Experimental materials thesis graded 5.0/5.0; cumulative GPA 4.0/5.0.",
+    },
+    {
+      what: "Technical Degree in Administrative Assistance",
+      where: "SENA, Regional Casanare",
+      when: "Dec 2018",
+      note: "",
+    },
   ],
   skills: [
-    { area: "Computation", items: "Python (NumPy, SciPy, pandas, scikit-learn, PyTorch, Matplotlib), Julia, MATLAB/Octave, SQL, TypeScript, LaTeX, Git, Linux" },
-    { area: "Numerical methods", items: "Finite differences on staggered grids, gauge-invariant discretisation, IMEX schemes, Poisson/elliptic solves, preconditioned Krylov solvers, regression and acceptance testing" },
-    { area: "First principles", items: "DFT and DFT+U concepts, band-structure analysis; Quantum ESPRESSO and Octopus (real-time TDDFT), in current use" },
-    { area: "Laboratory", items: "Combustion synthesis, XRD with Rietveld refinement, SEM/EDX, UV-Vis diffuse reflectance" },
-    { area: "Data and cloud", items: "Data analysis and fitting pipelines in Python; SQL (PostgreSQL), AWS, Docker" },
-    { area: "GIS", items: "PostGIS, spatial queries, Leaflet, GPS field data" },
-    { area: "Web", items: "Next.js/TypeScript, Supabase (deployed applications)" },
-    { area: "Languages", items: "Spanish (native), English (B2)" },
+    {
+      area: "Programming & Scientific",
+      items: "Julia, Python (NumPy, SciPy, pandas, scikit-learn, PyTorch, Matplotlib), MATLAB/Octave, SQL, TypeScript, Bash, LaTeX, Typst",
+    },
+    {
+      area: "Numerical & Verification",
+      items: "Finite differences on staggered grids, gauge-invariant PDEs, IMEX/Krylov/PCG solvers, inverse problems, Lean 4 (discrete identities), CUDA/GPU computing, GitHub Actions CI",
+    },
+    {
+      area: "Laboratory & First Principles",
+      items: "Combustion synthesis, XRD & Rietveld/GSAS-II, SEM/EDX, UV–Vis diffuse reflectance; Quantum ESPRESSO, Wannier90, Octopus (RT-TDDFT), DFT+U analysis",
+    },
+    {
+      area: "Data, GIS & Visualization",
+      items: "PostgreSQL/PostGIS, DuckDB, Parquet/PyArrow, Airflow, Spark (independent projects), QGIS, GDAL, Leaflet; Data Visualization & Dashboards (Grafana, Matplotlib, Leaflet, Advanced Excel)",
+    },
+    {
+      area: "Web & Infrastructure",
+      items: "Next.js, Supabase, Docker/Podman, Linux (Arch), Git, AWS, OCR & local LLM pipelines",
+    },
+    {
+      area: "Languages",
+      items: "Spanish (native), English (B2)",
+    },
   ],
 };

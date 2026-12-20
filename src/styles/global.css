@@ -55,7 +55,6 @@
     --hero-bg: #0b0911;
     --hero-rgb: 11, 9, 17;
     --ring: rgba(150, 112, 255, 0.3);
-  --ring: rgba(150, 112, 255, 0.3);
     --hero-ink: #e6e0f2;
     --hero-muted: #b6aec6;
     --hero-accent: #a98bff;
@@ -1106,4 +1105,187 @@ footer.site p {
 
 html {
   scroll-padding-top: calc(var(--header-h, 3.4rem) + 3.4rem);
+}
+
+/* Theme-aware 3D simulation video showcase */
+
+.media-hero {
+  margin: 1.6rem 0 2rem;
+}
+
+.media-stage {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--hero-bg);
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+.media-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-stage .tv-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .media-stage .tv-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .media-stage .tv-dark {
+  display: block;
+}
+
+.media-hud {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.media-badge {
+  color: var(--hud-ink);
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-line);
+  border-radius: 5px;
+  padding: 0.3rem 0.55rem;
+}
+
+.media-hud button {
+  font: inherit;
+  color: var(--hud-ink);
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-line);
+  border-radius: 5px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+.media-hud button:hover {
+  border-color: var(--hero-accent);
+  color: var(--hero-ink);
+}
+
+.media-hero figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.55rem;
+  line-height: 1.5;
+  max-width: 52rem;
+}
+
+/* Publication cards & collapsible technical blocks */
+
+.paper-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1.35rem 1.45rem;
+  margin: 1.4rem 0;
+}
+
+.paper-card h3 {
+  font-size: 1.2rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.paper-card h3 a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.paper-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.tech-details {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 0.75rem 0;
+  padding: 0.15rem 1rem;
+}
+
+.tech-details summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--heading);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tech-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-details summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tech-details[open] summary::after {
+  content: "−";
+}
+
+.tech-details .tech-body {
+  padding: 0.2rem 0 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.tech-details h4 {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0.7rem 0 0.45rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.bench-table th,
+.bench-table td {
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.bench-table th {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
 }

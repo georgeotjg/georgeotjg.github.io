@@ -4,15 +4,18 @@ import Toc from "../components/Toc.astro";
 import { site, cv, thesis } from "../data/site";
 ---
 
-<Base title="CV" description={`CV of ${site.name}: physicist, experimental materials and computational superconductivity.`}>
-  <Toc items={[
-    { id: "cv-summary", label: "Summary" },
-    { id: "cv-research", label: "Research" },
-    { id: "cv-applied", label: "Applied" },
-    { id: "cv-experience", label: "Experience" },
-    { id: "cv-education", label: "Education" },
-    { id: "cv-skills", label: "Skills" },
-  ]} />
+<Base title="CV" description={`CV of ${site.name}: experimental physicist, scientific software, and applied data/GIS.`}>
+  <Toc
+    items={[
+      { id: "cv-summary", label: "Summary" },
+      { id: "cv-publications", label: "Preprints" },
+      { id: "cv-research", label: "Research" },
+      { id: "cv-applied", label: "Applied" },
+      { id: "cv-experience", label: "Experience" },
+      { id: "cv-education", label: "Education" },
+      { id: "cv-skills", label: "Skills" },
+    ]}
+  />
   <div class="wrap">
     <div class="cv-head">
       <img class="portrait" src={site.photo} alt={`Portrait of ${site.name}`} width="104" height="104" />
@@ -25,9 +28,10 @@ import { site, cv, thesis } from "../data/site";
       {site.role}<br />
       {site.place}<br />
       <a href={`mailto:${site.email}`}>{site.email}</a> ·
-      <a href={site.github}>github.com/georgeotjg</a> ·
+      <a href={site.github}>GitHub</a> ·
       <a href={site.linkedin}>LinkedIn</a> ·
-      <a href={site.orcid}>ORCID</a>
+      <a href={site.orcid}>ORCID</a> ·
+      <a href={site.researchgate}>ResearchGate</a>
     </p>
     <p class="cta-row no-print">
       <a class="cta primary" href={site.cvPdf}>Download CV (PDF)</a>
@@ -42,49 +46,54 @@ import { site, cv, thesis } from "../data/site";
       </div>
     </section>
 
+    <section class="cv-section" id="cv-publications">
+      <h2>Preprints</h2>
+      <div>
+        <div class="cv-item">
+          <strong>Vortex entry and rectification in a two-band superconducting box: screening, geometry and field</strong>
+          <span>J. A. Robles-Calderón · Preprint, 2026 · 16 pp · <a href={site.paper2Rg}>ResearchGate</a></span>
+          <p>
+            Separates dissipation-onset asymmetry (η) from settled-flow voltage non-reciprocity (σ_V) across screening regimes, eight geometries, and magnetic-field sweeps (|η| = 59% [50, 68] at 0.090 H_c2 in the model; σ_V ≈ 60% at 0.030 H_c2).
+          </p>
+        </div>
+        <div class="cv-item">
+          <strong>Silent failure modes in three-dimensional two-band time-dependent Ginzburg–Landau simulations of geometric superconducting diodes</strong>
+          <span>J. A. Robles-Calderón · Zenodo v1.1.0, Nov 2026 · 19 pp · <a href={site.paper1Doi}>doi:10.5281/zenodo.23603709</a> · <a href={site.paper1Rg}>ResearchGate</a></span>
+          <p>
+            Documents 18 silent failure modes (M1–M18), each paired with an automated test, a mirror-symmetry diode control, and honest efficiency bracketing across boundary padding.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="cv-section" id="cv-research">
       <h2>Research</h2>
       <div>
         <div class="cv-item">
-          <strong>Three-dimensional multiband TDGL solver</strong>
-          <span>Independent research, Universidad Nacional de Colombia</span>
+          <strong>juliaTDGL — 3D multiband superconductor solver (v2.2.0)</strong>
+          <span>Open source (MIT) · <a href={site.solverRepo}>GitHub</a> · <a href={site.solverDocs}>Documentation</a></span>
           <p>
-            Design, implementation and validation of a 3D two-band time-dependent
-            Ginzburg–Landau solver for mesoscopic superconductors: gauge-invariant
-            link variables, self-consistent vector potential, self-field current
-            injection, Josephson voltmeter. Bit for bit against its Octave
-            reference. Open source as
-            <a href={site.solverRepo}>juliaTDGL</a> (MIT; two-band release 1.2, N-band release 2.0, GPU port 4–8× faster on large meshes;
-            <a href="https://georgeotjg.github.io/juliaTDGL/">documentation</a>).
-          </p>
-          <p>
-            <em>Silent failure modes in three-dimensional two-band time-dependent
-            Ginzburg–Landau simulations of geometric superconducting diodes</em> —
-            preprint, Zenodo, 2026, <a href={site.paperDoi}>doi:10.5281/zenodo.23163207</a>: eighteen failure
-            modes, each with a test. Release 1.2 has about 56 000 test assertions;
-            the separate 2.0 suite reports 871. A complementary manuscript in
-            preparation is titled <em>Vortex entry and rectification in a two-band
-            superconducting box: screening, geometry and field</em>.
+            Gauge-invariant 3D multiband TDGL + Maxwell solver in Julia with open self-field boundaries, rectangular cells, CUDA/CUFFT acceleration (up to 28.7× step speedup on Tesla T4), discrete gauge/symmetry identities formalized in Lean 4, TUI, 3D geometry editor, and GitHub Actions CI. Bit-for-bit parity against Octave reference and H_c3/H_c2 within 0.05%.
           </p>
         </div>
         <div class="cv-item">
           <strong>{thesis.short}</strong>
-          <span>Bachelor's thesis (trabajo de grado) · advisor D. A. Landínez Téllez · 2026</span>
+          <span>Bachelor's thesis (trabajo de grado) · advisor D. A. Landínez Téllez · 2026 · 5.0/5.0</span>
           <p>
-            Glycine-assisted combustion synthesis; XRD with Rietveld refinement,
-            SEM/EDX, UV-Vis. Single-phase Fd3̄m solid solution, 20–26 nm coherent
-            domains, direct gap 1.88–1.91 eV. GGA+U band structures (treatment
-            proposed and analysed in the thesis, computed within the research
-            group) place the gap in the Fe–O subsystem.
+            Glycine-assisted combustion synthesis; XRD/Rietveld (GSAS-II/HighScore), SEM/EDX, UV–Vis diffuse reflectance. Single-phase Fd3̄m solid solution, 20–26 nm coherent domains, direct gap 1.88–1.91 eV. GGA+U band structures (proposed and analysed in the thesis, computed within the research group) place the gap in the Fe–O subsystem.
           </p>
         </div>
         <div class="cv-item">
           <strong>Nonlinear optics of Weyl semimetals (2026)</strong>
-          <p>First-principles photocurrents and second-harmonic generation: Octopus real-time TDDFT and Quantum ESPRESSO + Wannier90 + Julia. Installation validated against the Octopus test suite; real-time lattice model reproducing the quantized circular photogalvanic response; symmetry null test on silicon; GaAs, TaAs and LaAlSi reproduced against the literature with own Julia tools (shift current, 24 Weyl nodes, optical conductivity).</p>
+          <p>
+            Quantum ESPRESSO → Wannier90 → Julia and Octopus real-time TDDFT: real-time lattice CPGE, silicon symmetry-null control, GaAs shift current, TaAs (24 Weyl nodes, up to 96³ MP), and LaAlSi (40 Weyl nodes). Extension to magnetic Weyl systems ongoing.
+          </p>
         </div>
         <div class="cv-item">
-          <strong>Computational lensmeter</strong>
-          <p>Spectacle-lens measurement (sphere, cylinder, axis) by transmission deflectometry with a phone camera's RAW sensor and a laptop screen. A virtual optical bench simulates the photographs end to end and feeds the same inverse solver; in simulation the prescription is recovered within ±0.12 D.</p>
+          <strong>Computational deflectometric lensmeter (2026)</strong>
+          <p>
+            Virtual optical bench and inverse solver (ray tracing, homographies, PCG/DCT wavefront reconstruction, thick-lens fitting) contrasted against Optiland and Prysm (32 pytest checks). Across 57 simulated single-vision lenses, two-surface fitting at three distances cut median power-vector error from 0.103 D to 0.022 D (±0.12 D in baseline cases). Physical capture pending.
+          </p>
         </div>
       </div>
     </section>
@@ -94,15 +103,23 @@ import { site, cv, thesis } from "../data/site";
       <div>
         <div class="cv-item">
           <strong>Geospatial field-data platform</strong>
-          <p>Next.js, Supabase (PostgreSQL/PostGIS), Leaflet, PWA with an offline queue. Deployed and used in the field.</p>
+          <span>Paid · Deployed in production</span>
+          <p>GPS-tagged forms with capture validation, local offline retry queue, spatial queries, and interactive maps. Next.js, TypeScript, Supabase (PostgreSQL/PostGIS), Leaflet.</p>
         </div>
         <div class="cv-item">
-          <strong>OCR + local language model</strong>
-          <p>National Astronomical Observatory, UNAL: metadata from scanned documents; malformed extractions rejected.</p>
+          <strong>Weather time-series QC &amp; regional data pipelines</strong>
+          <span>Independent · Public data</span>
+          <p>Aligned IDEAM station feeds in Trinidad, Casanare (375 complete comparable hours matched; incomplete hours flagged rather than zero-imputed), integrated ERA5/Sentinel with Python, Airflow, PostGIS, DuckDB, and Grafana queries.</p>
+        </div>
+        <div class="cv-item">
+          <strong>Hydraulic diagnostics, energy &amp; applied geophysics</strong>
+          <span>Independent · Open data</span>
+          <p>2,205 cycles from a published UCI hydraulic test bench (0.51–0.81 bar out-of-calibration RMSE); 14 hypothetical solar/pumping/storage scenarios; SEG-Y/SPS seismic checks and 2.5D resistivity inversion.</p>
         </div>
         <div class="cv-item">
           <strong>Commercial catalogue site</strong>
-          <p>Next.js on Vercel, quotes over WhatsApp. <a href={site.catalogue}>{site.catalogue.replace("https://", "")}</a></p>
+          <span>Paid · Deployed</span>
+          <p>Next.js, TypeScript, Tailwind on Vercel, quotations over WhatsApp. <a href={site.catalogue}>{site.catalogue.replace("https://", "")}</a></p>
         </div>
       </div>
     </section>
@@ -115,6 +132,7 @@ import { site, cv, thesis } from "../data/site";
             <div class="cv-item">
               <strong>{e.role}</strong>
               <span>{e.org} · {e.when}</span>
+              {e.note && <p>{e.note}</p>}
             </div>
           ))
         }

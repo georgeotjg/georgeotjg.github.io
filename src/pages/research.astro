@@ -1,129 +1,213 @@
 ---
 import Base from "../layouts/Base.astro";
 import PhysicsScenes from "../components/PhysicsScenes.astro";
+import ThemeVideo from "../components/ThemeVideo.astro";
 import Toc from "../components/Toc.astro";
-import { solver, paper, findings, figuresPaper, figuresSolver, figuresWeyl, figuresOptics, weyl, optics, site } from "../data/site";
+import {
+  solver,
+  paper1,
+  paper2,
+  figuresPaper1,
+  figuresPaper2,
+  figuresSolver,
+  figuresWeyl,
+  figuresOptics,
+  weyl,
+  optics,
+  site,
+} from "../data/site";
 ---
 
 <Base
   title="Research"
-  description="Two-band superconductor simulation with a validated 3D TDGL solver, first-principles nonlinear optics of Weyl semimetals, and low-cost computational optics."
+  description="Open-source 3D multiband superconductor simulation (juliaTDGL v2.2.0), two public preprints, first-principles nonlinear optics of Weyl semimetals, and computational optical metrology."
 >
-  <Toc items={[
-    { id: "superconductivity", label: "Superconductivity" },
-    { id: "validation", label: "Validation", sub: true },
-    { id: "paper1", label: "Methods paper", sub: true },
-    { id: "figures", label: "Figures", sub: true },
-    { id: "paper2", label: "Vortex-entry study", sub: true },
-    { id: "currently", label: "Currently", sub: true },
-    { id: "weyl", label: "Weyl semimetals" },
-    { id: "optics", label: "Lensmeter" },
-  ]} />
+  <Toc
+    items={[
+      { id: "superconductivity", label: "Superconductivity" },
+      { id: "paper2", label: "Vortex-entry preprint", sub: true },
+      { id: "paper1", label: "Methods preprint", sub: true },
+      { id: "solver-details", label: "Solver & benchmarks", sub: true },
+      { id: "weyl", label: "Weyl semimetals" },
+      { id: "optics", label: "Lensmeter" },
+    ]}
+  />
   <div class="wrap">
     <p class="kicker">Research</p>
     <h1>Superconductivity, light and matter</h1>
     <p class="lede">
-      Simulation of multiband superconductors, the main line of work, and two
-      projects of 2026: first-principles nonlinear optics of Weyl
-      semimetals and an open computational lensmeter.
+      Three-dimensional multiband superconductor simulation with
+      <a href={site.solverRepo}>juliaTDGL</a> (two public preprints), alongside
+      first-principles nonlinear optics of Weyl semimetals and computational
+      optical metrology.
     </p>
     <p class="meta">
       <a href="#superconductivity">Two-band superconductors</a> ·
-      <a href="#weyl">Nonlinear optics of Weyl semimetals</a> ·
+      <a href="#weyl">Weyl semimetals</a> ·
       <a href="#optics">Computational lensmeter</a>
     </p>
 
     <section id="superconductivity">
-      <h2>Two-band superconductors: simulation and validation</h2>
+      <h2>Three-dimensional multiband superconductivity</h2>
       <p>{solver.summary}</p>
-      <div class="versions">
-        {
-          solver.versions.map((v) => (
-            <div>
-              <code>{v.tag}</code>
-              <span>{v.what}</span>
-            </div>
-          ))
-        }
-      </div>
-
-      <PhysicsScenes scenes={["diode", "vortex"]} />
-
-      <h3 id="validation" style="margin-top:1.8rem">Validation</h3>
-      <ul class="points">
-        {solver.validation.map((v) => <li>{v}</li>)}
-      </ul>
-
-      <h3 id="solver-figs" style="margin-top:1.8rem">The solver at work</h3>
-      <div class="figs three">
-        {
-          figuresSolver.map((fig) => (
-            <figure>
-              <a href={fig.src} target="_blank" rel="noopener">
-                <img src={fig.src} alt={fig.alt} loading="lazy" />
-              </a>
-              <figcaption>{fig.caption}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-
-      <h3 id="paper1" style="margin-top:2rem">Methods paper</h3>
-      <p class="paper-title"><a href={site.paperDoi}>{paper.title}</a></p>
-      <p class="meta">{paper.meta}</p>
-      <p class="cta-row">
-        <a class="cta primary" href={site.paperDoi}>Read the preprint (Zenodo)</a>
-        <a class="cta" href={site.solverRepo}>Code: juliaTDGL</a>
+      <p class="cta-row" style="margin-top:0.9rem">
+        <a class="cta primary" href={site.solverRepo}>juliaTDGL v2.2.0 (GitHub)</a>
+        <a class="cta" href={site.solverDocs}>Documentation</a>
+        <a class="cta" href={site.paper1Doi}>Preprint #1 (Zenodo)</a>
+        <a class="cta" href={site.paper2Rg}>Preprint #2 (ResearchGate)</a>
       </p>
-      {
-        findings.map((f) => (
-          <section class="finding">
-            <p class="kicker">{f.kicker}</p>
-            <h3>{f.title}</h3>
+
+      <ThemeVideo
+        lightSrc="/media/tdgl_diode_hero_light.mp4"
+        darkSrc="/media/tdgl_diode_hero_dark.mp4"
+        lightPoster="/media/tdgl_diode_hero_light_poster.jpg"
+        darkPoster="/media/tdgl_diode_hero_dark_poster.jpg"
+        label="3D juliaTDGL output · Light / Dark"
+        caption="3D two-band notched superconducting diode (40×24×6 cells, κ = 25, H = 0.03 H_c2, |J| = 0.46 J₀): fractional σ-band vortices cross under +J while the π condensate stays coherent, yielding onset efficiency η = −21.7% [−26.1, −17.4]%. Rendered from juliaTDGL 2.0 simulation data; automatically matches light and dark site themes."
+      />
+
+      <article class="paper-card" id="paper2">
+        <p class="kicker">{paper2.kicker}</p>
+        <h3><a href={site.paper2Rg}>{paper2.title}</a></h3>
+        <p class="meta">{paper2.meta}</p>
+        <p>{paper2.summary}</p>
+        <ul class="points">
+          {paper2.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="cta-row" style="margin-top:1rem">
+          <a class="cta primary" href={site.paper2Rg}>Read on ResearchGate</a>
+          {site.paper2Doi && <a class="cta" href={site.paper2Doi}>Zenodo DOI</a>}
+        </p>
+        <div class="figs two" style="margin-top:1.3rem; margin-bottom:0.2rem">
+          {
+            figuresPaper2.map((fig) => (
+              <figure>
+                <a href={fig.src} target="_blank" rel="noopener">
+                  <img src={fig.src} alt={fig.alt} loading="lazy" />
+                </a>
+                <figcaption>{fig.caption}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </article>
+
+      <article class="paper-card" id="paper1">
+        <p class="kicker">{paper1.kicker}</p>
+        <h3><a href={site.paper1Doi}>{paper1.title}</a></h3>
+        <p class="meta">{paper1.meta}</p>
+        <p>{paper1.summary}</p>
+        <ul class="points">
+          {paper1.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="cta-row" style="margin-top:1rem">
+          <a class="cta primary" href={site.paper1Doi}>Read on Zenodo (v1.1.0)</a>
+          <a class="cta" href={site.paper1Rg}>ResearchGate</a>
+          <a class="cta" href={site.solverRepo}>Code: juliaTDGL</a>
+        </p>
+        <details class="tech-details" style="margin-top:1.1rem">
+          <summary>Key figures from the methods paper (4 panels)</summary>
+          <div class="figs two" style="margin-top:0.9rem; margin-bottom:0.2rem">
+            {
+              figuresPaper1.map((fig) => (
+                <figure>
+                  <a href={fig.src} target="_blank" rel="noopener">
+                    <img src={fig.src} alt={fig.alt} loading="lazy" />
+                  </a>
+                  <figcaption>{fig.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </details>
+      </article>
+
+      <div id="solver-details" style="margin-top:1.6rem">
+        <details class="tech-details">
+          <summary>Solver architecture, releases (v13.3 → v2.2.0), validation &amp; Tesla T4 GPU benchmarks</summary>
+          <div class="tech-body">
+            <h4>Validation &amp; formal checks</h4>
             <ul class="points">
-              {f.points.map((p) => <li>{p}</li>)}
+              {solver.highlights.map((h) => <li>{h}</li>)}
             </ul>
-          </section>
-        ))
-      }
 
-      <h3 id="figures" style="margin-top:2.2rem">Figures from the paper</h3>
-      <div class="figs two">
-        {
-          figuresPaper.map((fig) => (
-            <figure>
-              <a href={fig.src} target="_blank" rel="noopener">
-                <img src={fig.src} alt={fig.alt} loading="lazy" />
-              </a>
-              <figcaption>{fig.caption}</figcaption>
-            </figure>
-          ))
-        }
+            <h4 style="margin-top:1.3rem">Measured Tesla T4 GPU benchmarks (216,000 cells, Float64)</h4>
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th>Path</th>
+                    <th>CPU</th>
+                    <th>Tesla T4</th>
+                    <th>Speedup</th>
+                    <th>Max rel. diff</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    solver.benchmarks.map((b) => (
+                      <tr>
+                        <td>{b.solver}</td>
+                        <td>{b.cpu}</td>
+                        <td>{b.gpu}</td>
+                        <td><strong>{b.speedup}</strong></td>
+                        <td><code>{b.diff}</code></td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <h4 style="margin-top:1.3rem">Release history</h4>
+            <div class="versions">
+              {
+                solver.versions.map((v) => (
+                  <div>
+                    <code>{v.tag}</code>
+                    <span>{v.what}</span>
+                  </div>
+                ))
+              }
+            </div>
+
+            <h4 style="margin-top:1.3rem">3D geometry editor &amp; mid-plane flow</h4>
+            <div class="figs three">
+              {
+                figuresSolver.map((fig) => (
+                  <figure>
+                    <a href={fig.src} target="_blank" rel="noopener">
+                      <img src={fig.src} alt={fig.alt} loading="lazy" />
+                    </a>
+                    <figcaption>{fig.caption}</figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </div>
+        </details>
+
+        <details class="tech-details">
+          <summary>Interactive browser illustration: geometric diode &amp; flux-flow mechanism</summary>
+          <div class="tech-body">
+            <PhysicsScenes scenes={["diode", "vortex"]} />
+          </div>
+        </details>
       </div>
 
-      <h3 id="paper2" style="margin-top:2rem">Manuscript in preparation</h3>
-      <p class="paper-title">Vortex entry and rectification in a two-band superconducting box: screening, geometry and field</p>
-      <p>
-        This study examines how magnetic screening, sample geometry and applied
-        field shape vortex entry and rectification in a two-band superconducting
-        box.
-      </p>
-
-      <h3 id="currently" style="margin-top:2rem">Currently</h3>
-      <p>
-        Current work develops multiband, non-equilibrium TDGL methods for
-        three-dimensional superconducting nanostructures. Release 2.0 of
-        juliaTDGL extends the solver to N bands with finite interband
-        quasiparticle exchange.
+      <p class="callout" style="margin-top:1.4rem">
+        <strong>Ongoing research:</strong> active work extends juliaTDGL to
+        interband quasiparticle conversion and exchange, magnetic edge
+        selection in multilayered geometries, and pulse-driven vortex states in
+        multiband rings (manuscripts in private preparation).
       </p>
     </section>
 
     <section id="weyl">
       <p class="kicker" style="margin-top:3.2rem">{weyl.status}</p>
-      <h2 style="margin-top:0">Nonlinear optics of Weyl semimetals from first principles</h2>
+      <h2 style="margin-top:0">Nonlinear optics of Weyl semimetals</h2>
       <p>{weyl.summary}</p>
       <p class="meta">{weyl.stack}</p>
-      <PhysicsScenes scenes={["weyl"]} />
       <div class="figs two">
         {
           figuresWeyl.map((fig) => (
@@ -136,17 +220,24 @@ import { solver, paper, findings, figuresPaper, figuresSolver, figuresWeyl, figu
           ))
         }
       </div>
-      <h3 style="margin-top:1.6rem">Results</h3>
       <ul class="points">
-        {weyl.done.map((d) => <li>{d}</li>)}
+        {weyl.highlights.map((d) => <li>{d}</li>)}
       </ul>
+      <details class="tech-details" style="margin-top:1.1rem">
+        <summary>Interactive Berry-curvature illustration &amp; method notes</summary>
+        <div class="tech-body">
+          <PhysicsScenes scenes={["weyl"]} />
+          <ul class="points" style="margin-top:0.8rem">
+            {weyl.details.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section id="optics">
       <p class="kicker" style="margin-top:3.2rem">{optics.status}</p>
       <h2 style="margin-top:0">{optics.title}</h2>
       <p>{optics.summary}</p>
-      <PhysicsScenes scenes={["light"]} />
       <div class="figs two">
         {
           figuresOptics.map((fig) => (
@@ -158,24 +249,35 @@ import { solver, paper, findings, figuresPaper, figuresSolver, figuresWeyl, figu
             </figure>
           ))
         }
-        <figure>
-          <a class="cta primary" href="/bench/index.html">Open the interactive virtual bench</a>
-          <figcaption>
-            A free-camera 3D bench with a sensor view: choose a lens prescription, move the lens and the phone, and see what the camera would record. Simulated; needs WebGL.
-          </figcaption>
+        <figure class="card" style="justify-content:center; gap:0.6rem">
+          <p class="kicker">Interactive 3D simulator</p>
+          <h3 style="margin:0">Virtual optical bench (WebGL)</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem">
+            Choose a lens prescription, move the lens and smartphone freely in
+            3D, and inspect what the camera sensor would capture.
+          </p>
+          <p style="margin:0.4rem 0 0">
+            <a class="cta primary" href="/bench/index.html">Open virtual bench →</a>
+          </p>
         </figure>
       </div>
-      <h3 style="margin-top:1.6rem">Results</h3>
       <ul class="points">
-        {optics.done.map((d) => <li>{d}</li>)}
+        {optics.highlights.map((d) => <li>{d}</li>)}
       </ul>
+      <details class="tech-details" style="margin-top:1.1rem">
+        <summary>Interactive deflectometry fringe illustration</summary>
+        <div class="tech-body">
+          <PhysicsScenes scenes={["light"]} />
+        </div>
+      </details>
     </section>
 
     <p class="callout">
-      The animated scene panels are computed in the browser from analytic models
-      (and from the measured diffraction data, in the case of the crystal). The
-      TaAs animations and the virtual optical bench show output of the research
-      codes.
+      Transparency note: the 3D diode animation, TaAs visualizations, paper
+      plots, and virtual optical bench show actual outputs of the research
+      codes. The interactive canvas panels inside collapsible drawers (and the
+      homepage hero) are analytic browser illustrations (with measured XRD data
+      for the crystal rings).
     </p>
   </div>
 </Base>

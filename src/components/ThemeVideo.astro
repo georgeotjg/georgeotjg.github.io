@@ -1,0 +1,109 @@
+---
+interface Props {
+  lightSrc: string;
+  darkSrc: string;
+  lightPoster: string;
+  darkPoster: string;
+  caption: string;
+  label?: string;
+}
+const {
+  lightSrc,
+  darkSrc,
+  lightPoster,
+  darkPoster,
+  caption,
+  label = "3D solver output",
+} = Astro.props;
+---
+
+<figure class="media-hero" data-theme-video>
+  <div class="media-stage">
+    <video
+      class="tv-light"
+      src={lightSrc}
+      poster={lightPoster}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label={caption}
+    ></video>
+    <video
+      class="tv-dark"
+      src={darkSrc}
+      poster={darkPoster}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label={caption}
+    ></video>
+    <div class="media-hud">
+      <span class="media-badge">{label}</span>
+      <button type="button" data-tv-toggle aria-pressed="false">Pause</button>
+    </div>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-theme-video]").forEach((root) => {
+    const vLight = root.querySelector<HTMLVideoElement>(".tv-light");
+    const vDark = root.querySelector<HTMLVideoElement>(".tv-dark");
+    const btn = root.querySelector<HTMLButtonElement>("[data-tv-toggle]");
+    if (!vLight || !vDark || !btn) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let paused = reduced;
+
+    const active = () =>
+      document.documentElement.dataset.theme === "dark" ? vDark : vLight;
+    const inactive = () =>
+      document.documentElement.dataset.theme === "dark" ? vLight : vDark;
+
+    const sync = (keepTime = false) => {
+      const a = active();
+      const b = inactive();
+      if (keepTime && Number.isFinite(b.currentTime) && b.currentTime > 0) {
+        try {
+          a.currentTime = b.currentTime;
+        } catch {}
+      }
+      b.pause();
+      if (paused) {
+        a.pause();
+      } else {
+        a.play().catch(() => {});
+      }
+      btn.textContent = paused ? "Play" : "Pause";
+      btn.setAttribute("aria-pressed", String(paused));
+    };
+
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      sync(false);
+    });
+
+    new MutationObserver(() => sync(true)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          sync(false);
+        } else {
+          vLight.pause();
+          vDark.pause();
+        }
+      },
+      { threshold: 0.15 }
+    ).observe(root);
+
+    sync(false);
+  });
+</script>

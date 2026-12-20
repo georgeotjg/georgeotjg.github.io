@@ -19,9 +19,10 @@ npm run build     # writes docs/
 | `src/data/site.ts` | all text of the site |
 | `src/pages/` | home, research, lab, software, CV, 404 |
 | `src/components/PhysicsScenes.astro` | animated backgrounds (canvas): crystal, vortices, Weyl nodes, light |
+| `src/components/ThemeVideo.astro` | theme-aware 3D simulation video showcase (light/dark) |
 | `src/styles/global.css` | styles, light and dark themes |
-| `public/` | figures, photo, CV and thesis PDFs |
-| `scripts/` | Python scripts that generate data for the site (spinel cell, Tauc plot) |
+| `public/` | figures, 3D renders (`media/`), photo, OG card, CV (no phone) and thesis PDFs |
+| `scripts/` | Python/Typst generators (`spinel_cell.py`, `tauc_figure.py`, `og_card.py`, `cv_public.typ`) |
 
 The animated backgrounds are computed in the browser from analytic models and, for the crystal,
 from measured X-ray diffraction data; they are illustrations, not output from the research codes.

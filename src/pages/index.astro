@@ -19,6 +19,7 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
       <p class="cta-row">
         <a class="cta primary" href="/cv">CV</a>
         <a class="cta" href="/research">Research</a>
+        <a class="cta" href="/software">Data &amp; Software</a>
         <a class="cta" href={`mailto:${site.email}`}>Contact</a>
       </p>
     </div>
@@ -44,43 +45,42 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
     <h2>Lines of work</h2>
     <div class="grid-2">
       <a class="card" href="/lab">
-        <p class="kicker">Laboratory</p>
+        <p class="kicker">Laboratory · Materials</p>
         <h3>{thesis.short}</h3>
         <p>
-          Combustion synthesis and multi-technique characterization of a Zn–Mg
-          ferrite series, interpreted with GGA+U band structures: why the optical
-          gap barely changes with composition.
+          Glycine-assisted combustion synthesis and XRD/Rietveld, SEM/EDX, and
+          UV–Vis characterization of a Zn–Mg ferrite series (thesis 5.0/5.0),
+          interpreted with GGA+U band structures.
         </p>
         <span class="more">Thesis and figures →</span>
       </a>
       <a class="card" href="/research#superconductivity">
-        <p class="kicker">Superconductivity</p>
-        <h3>Multiband TDGL solver</h3>
+        <p class="kicker">Superconductivity · 2 preprints</p>
+        <h3>juliaTDGL v2.2.0 &amp; vortex diodes</h3>
         <p>
-          Superconducting diodes and screening in two-gap samples, with a Julia
-          solver verified against its reference. Release 1.2 has about 56 000
-          test assertions; the separate 2.0 suite reports 871, alongside 18
-          documented failure modes in the methods paper.
+          Open-source 3D multiband TDGL + Maxwell solver with CUDA/CUFFT
+          acceleration and Lean 4 formal checks, backed by two public preprints
+          on numerical failure modes and vortex-entry rectification.
         </p>
-        <span class="more">Findings →</span>
+        <span class="more">Animation, papers &amp; figures →</span>
       </a>
       <a class="card" href="/research#weyl">
         <p class="kicker">Light and matter</p>
-        <h3>Nonlinear and computational optics</h3>
+        <h3>Weyl nonlinear optics &amp; lensmeter</h3>
         <p>
-          Photocurrents in magnetic Weyl semimetals from first principles
-          (Octopus, Quantum ESPRESSO), and an open lensmeter built from a phone
-          camera and a laptop screen.
+          First-principles photocurrents in Weyl semimetals (Quantum ESPRESSO,
+          Wannier90, Octopus, Julia) and a deflectometric smartphone lensmeter
+          with an interactive 3D virtual optical bench.
         </p>
-        <span class="more">Details →</span>
+        <span class="more">Details &amp; 3D bench →</span>
       </a>
       <a class="card" href="/software">
-        <p class="kicker">Software and data</p>
-        <h3>Scientific and web applications</h3>
+        <p class="kicker">Applied data &amp; engineering</p>
+        <h3>Geospatial, diagnostics &amp; web apps</h3>
         <p>
-          Open-source simulation software, a geospatial field-data platform with
-          offline sync, data extraction with OCR and local language models, and
-          production web sites.
+          Deployed GPS/PostGIS field-data platform with offline queue, OCR +
+          local LLM catalog ETL at the National Astronomical Observatory, and
+          open-data weather QC, hydraulic diagnostics, and energy modeling.
         </p>
         <span class="more">Projects →</span>
       </a>
@@ -88,10 +88,10 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
 
     <h2>What I bring</h2>
     <ul class="now">
-      <li><strong>Experiment and materials.</strong> Synthesis, X-ray diffraction with Rietveld refinement, SEM/EDX and optical spectroscopy of oxides, interpreted with first-principles band structures.</li>
-      <li><strong>Computation and numerics.</strong> Solvers written, validated and released from scratch (Julia, Python, Octave), with tests, reproducibility and bit-for-bit checks as routine.</li>
-      <li><strong>Data and machine learning.</strong> Model selection with scikit-learn, OCR and local language models for data extraction, SQL, AWS and Docker.</li>
-      <li><strong>Range and delivery.</strong> From bench synthesis to three-dimensional simulation to first-principles optics, taking each topic from the literature to a working result; production web applications and a field-data platform built for real users.</li>
+      <li><strong>Experiment and materials.</strong> Synthesis, X-ray diffraction with Rietveld/GSAS-II refinement, SEM/EDX, and UV–Vis optical spectroscopy of functional oxides, linked to first-principles electronic structure.</li>
+      <li><strong>Scientific software and verification.</strong> 3D solvers written, tested, GPU-accelerated, and published from scratch (Julia, Python, CUDA, Lean 4), with symmetry controls and bit-for-bit parity as routine.</li>
+      <li><strong>Applied data, GIS, and diagnostics.</strong> Time-series quality control, spatial SQL (PostgreSQL/PostGIS), Airflow/DuckDB workflows, Data Visualization &amp; Dashboards (Grafana, Matplotlib, Leaflet), and OCR + local LLM validation.</li>
+      <li><strong>Delivery across domains.</strong> Taking problems from measurement or raw records to working, verifiable outputs — from published preprints to production web applications used in the field.</li>
     </ul>
 
     <h2>Current work</h2>
@@ -101,10 +101,10 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
 
     <h2>Availability</h2>
     <p>
-      Open to funded master's or PhD positions in condensed matter physics —
-      superconductivity, functional materials, optics — and to research or
-      industry roles in scientific software, data and materials R&amp;D;
-      remote, hybrid or with relocation. Contact:
+      Open to research and industry roles in scientific software, applied data
+      and GIS, industrial diagnostics, and materials/metrology laboratories, as
+      well as funded graduate positions in condensed matter and optics — remote,
+      hybrid, or with relocation. Contact:
       <a href={`mailto:${site.email}`}>{site.email}</a>.
     </p>
 
@@ -113,13 +113,13 @@ import { site, intro, introMore, numbers, now, thesis } from "../data/site";
         <a href="/figs/lab_combustion.jpg" target="_blank" rel="noopener">
           <img src="/figs/lab_combustion.jpg" alt="Glycine-assisted combustion of the ferrite precursors" loading="lazy" />
         </a>
-        <figcaption>Glycine-assisted combustion of the Zn–Mg ferrite precursors.</figcaption>
+        <figcaption>Glycine-assisted combustion of the Zn–Mg ferrite precursors in the laboratory.</figcaption>
       </figure>
       <figure>
-        <a href="/figs/diag_psi_sigma.png" target="_blank" rel="noopener">
-          <img class="contain" src="/figs/diag_psi_sigma.png" alt="Order-parameter density of the sigma band with vortices, from the TDGL solver" loading="lazy" />
+        <a href="/research#superconductivity">
+          <img class="contain" src="/media/tdgl_diode_hero_dark_poster.jpg" alt="3D two-band superconducting diode simulation render from juliaTDGL" loading="lazy" />
         </a>
-        <figcaption>σ-band order-parameter density with vortices as dark cores, from the TDGL solver.</figcaption>
+        <figcaption>3D two-band geometric diode simulation from juliaTDGL (watch the full light/dark animation in Research →).</figcaption>
       </figure>
     </div>
   </div>
