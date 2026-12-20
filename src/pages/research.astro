@@ -54,7 +54,7 @@ import {
         <a class="cta primary" href={site.solverRepo}>juliaTDGL v2.2.0 (GitHub)</a>
         <a class="cta" href={site.solverDocs}>Documentation</a>
         <a class="cta" href={site.paper1Doi}>Preprint #1 (Zenodo)</a>
-        <a class="cta" href={site.paper2Rg}>Preprint #2 (ResearchGate)</a>
+        <a class="cta" href={site.paper2Doi}>Preprint #2 (Zenodo)</a>
       </p>
 
       <ThemeVideo
@@ -68,15 +68,15 @@ import {
 
       <article class="paper-card" id="paper2">
         <p class="kicker">{paper2.kicker}</p>
-        <h3><a href={site.paper2Rg}>{paper2.title}</a></h3>
+        <h3><a href={site.paper2Doi}>{paper2.title}</a></h3>
         <p class="meta">{paper2.meta}</p>
         <p>{paper2.summary}</p>
         <ul class="points">
           {paper2.points.map((p) => <li>{p}</li>)}
         </ul>
         <p class="cta-row" style="margin-top:1rem">
-          <a class="cta primary" href={site.paper2Rg}>Read on ResearchGate</a>
-          {site.paper2Doi && <a class="cta" href={site.paper2Doi}>Zenodo DOI</a>}
+          <a class="cta primary" href={site.paper2Doi}>Read on Zenodo (v1.0.0)</a>
+          <a class="cta" href={site.paper2Rg}>ResearchGate</a>
         </p>
         <div class="figs two" style="margin-top:1.3rem; margin-bottom:0.2rem">
           {

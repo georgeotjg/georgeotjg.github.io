@@ -1,7 +1,7 @@
 // Site copy (English, direct verifiable register — updated December 2026).
 // Public publications:
 //   1. Methods paper (Zenodo v1.1.0, Nov 2026, doi:10.5281/zenodo.23603709, RG 417911204)
-//   2. Vortex entry & rectification (2026, RG 419606735; Zenodo DOI field ready when confirmed)
+//   2. Vortex entry & rectification (Zenodo v1.0.0, Dec 2026, doi:10.5281/zenodo.25433001, RG 419606735)
 // Private manuscripts (#3, #4, #5) are NOT disclosed with figures or numbers here.
 // Thesis GGA+U calculations were run within the research group (proposed and analysed by Jorge).
 // No phone number in HTML or public CV PDF.
@@ -30,7 +30,7 @@ export const site = {
     "https://www.researchgate.net/publication/417911204_Silent_failure_modes_in_three-dimensional_two-band_time-dependent_Ginzburg-Landau_simulations_of_geometric_superconducting_diodes",
   paper2Rg:
     "https://www.researchgate.net/publication/419606735_Vortex_entry_and_rectification_in_a_two-band_superconducting_box_screening_geometry_and_field",
-  paper2Doi: "",
+  paper2Doi: "https://doi.org/10.5281/zenodo.25433001",
   updated: "December 2026",
 };
 
@@ -48,7 +48,7 @@ export const numbers = [
 ];
 
 export const now = [
-  "Two open preprints on 3D two-band superconducting diodes: numerical failure modes (Zenodo v1.1.0, doi:10.5281/zenodo.23603709) and vortex-entry rectification across screening, geometry, and field (ResearchGate).",
+  "Two open preprints on 3D two-band superconducting diodes: numerical failure modes (Zenodo v1.1.0, doi:10.5281/zenodo.23603709) and vortex-entry rectification across screening, geometry, and field (Zenodo v1.0.0, doi:10.5281/zenodo.25433001).",
   "Public release v2.2.0 of juliaTDGL: rectangular Cartesian cells, open self-field boundaries, CUDA/CUFFT acceleration on GPU, and Lean 4 formalization of discrete gauge and symmetry identities.",
   "First-principles nonlinear optics of Weyl semimetals (Quantum ESPRESSO → Wannier90 → Julia and Octopus RT-TDDFT), validated on GaAs, TaAs (up to 96³ MP), and LaAlSi (40 Weyl nodes).",
   "Computational deflectometric lensmeter: virtual optical bench contrasted against Optiland and Prysm (median error cut from 0.103 D to 0.022 D across 57 simulated lenses); real smartphone RAW capture protocol ready.",
@@ -109,7 +109,7 @@ export const paper1 = {
 export const paper2 = {
   kicker: "Preprint #2 · Vortex Entry, Geometry & Field",
   title: "Vortex entry and rectification in a two-band superconducting box: screening, geometry and field",
-  meta: "J. A. Robles-Calderón · Preprint (2026) · 16 pp · ResearchGate",
+  meta: "J. A. Robles-Calderón · Zenodo v1.0.0 (Dec 2026) · 16 pp · doi:10.5281/zenodo.25433001",
   summary:
     "Resolves what carries dissipation in a notched two-band box across screening regimes (κ = 2 and 25), eight sample shapes, heating controls, and magnetic-field sweeps — separating onset asymmetry from voltage non-reciprocity.",
   points: [
@@ -332,7 +332,7 @@ export const cv = {
     },
     {
       area: "Data, GIS & Visualization",
-      items: "PostgreSQL/PostGIS, DuckDB, Parquet/PyArrow, Airflow, Spark (independent projects), QGIS, GDAL, Leaflet; Data Visualization & Dashboards (Grafana, Matplotlib, Leaflet, Advanced Excel)",
+      items: "PostgreSQL/PostGIS, DuckDB, Parquet/PyArrow, Airflow, Spark (independent projects), QGIS, GDAL, Leaflet; data visualization and dashboards (Grafana, Matplotlib, Leaflet, Advanced Excel)",
     },
     {
       area: "Web & Infrastructure",
